@@ -55,7 +55,7 @@ class Conta(ABC):
 
 class Conta_Corrente(Conta):
     def __init__(self, numero, saldo, agencia, 
-                 limiteChequeEspecial,tarifaMensal):
+                 limiteChequeEspecial=200,tarifaMensal=0.02):
         super().__init__(numero, saldo, agencia)
         self.limiteChequeEspecial = limiteChequeEspecial
         self.tarifaMensal = tarifaMensal
@@ -112,9 +112,20 @@ class Conta_Corrente(Conta):
             self.registrar_transacoes('PIX_ENVIADO',valor)
             conta_destino.registrar_transacoes('PIX_RECEBIDO',valor)
             flash(f"Pix de R$ {valor:.2f} enviado com sucesso!", "success")
+    
+    def to_dict(self):
+        return {
+        "tipo": "ContaCorrente",
+        "numero": self._numero,
+        "saldo": self._saldo,
+        "limiteChequeEspecial": self.limiteChequeEspecial,
+        "tarifaMensal": self.tarifaMensal,
+        "chavesPix": self.chavesPix,
+        "transacoes": self.transacoes
+    }
 
 class Conta_Poupança(Conta):
-    def __init__(self, numero, saldo, agencia, taxaRendimento):
+    def __init__(self, numero, saldo, agencia, taxaRendimento=0.05):
         super().__init__(numero, saldo, agencia)
         #self.tipo = "poupança" para salvar nos json 
         self.taxaRendimento = taxaRendimento
@@ -153,4 +164,12 @@ class Conta_Poupança(Conta):
                 self.registrar_transacoes('PIX_ENVIADO',valor)
                 conta_destino.registrar_transacoes('PIX_RECEBIDO',valor)
                 flash(f"Pix de R$ {valor:.2f} enviado com sucesso!", "success")
-    
+
+    def to_dict(self):
+        return {
+        "tipo": "ContaPoupanca",
+        "numero": self._numero,
+        "saldo": self._saldo,
+        "taxaRendimento": self.taxa_rendimento,
+        "transacoes": self.transacoes
+    }
