@@ -4,6 +4,7 @@
 # => ListarClientes está no html de agencia; 
 #Seção: Edição de Perfil - dados, mudança de titular e excluir
 from biblioteca import cpf_com_pontinhos
+from conta import Conta_Poupança, Conta_Corrente
 
 '''atualização da etapa 5.1: atualizar cadastro, CADASTRAR CONTA - adiciona na lista do cliente, n contas -, 
 REMOVER CONTA, GET CONTAS é o nosso listar contas. 
@@ -45,7 +46,6 @@ class Cliente:
 
     def to_dict(self):
         '''transforma o objeto em dicionário'''
-        dados = {"nome": self.nome, "cpf": self.cpf, "telefone": self.telefone, "email": self.email}
-        if self.contas: # Se o cliente tiver pelo menos uma conta, pega o número da primeira
-            dados["numero"] = self.contas[0].numconta
+        dados = {"nome": self.nome, "cpf": self.cpf, "telefone": self.telefone, "email": self.email, 
+                 "contas": [conta.to_dict() for conta in self.contas]}
         return dados
