@@ -13,12 +13,25 @@ class Conta(ABC):
         self.transacoes = []
     #os dados sao verificados antes de instanciar uma conta, diminuindo necessidade de verificar durante op
 
+    @property
+    def numero(self):
+        return self._numero
+
+    @property
+    def numconta(self):
+        return self._numero
+
+    @property
+    def saldo(self):
+        return self._saldo
+    
     def deposito(self, valor):
         #valor não é atributo, definido toda vez que chamarmos a funcao
         if valor <= 0:
             flash("Valor inválido.", "danger")
         else:
             self._saldo += valor
+            self.registrar_transacoes("DEPOSITO", valor)
             flash(f"Depósito concluído!", "success")
 
     @abstractmethod
@@ -26,7 +39,7 @@ class Conta(ABC):
         pass
 
     def get_saldo(self):
-        return self.saldo
+        return self._saldo
 
     #metodo livre
     @abstractmethod
@@ -42,7 +55,7 @@ class Conta(ABC):
 
 class Conta_Corrente(Conta):
     def __init__(self, numero, saldo, agencia, 
-                 limiteChequeEspecial=200,tarifaMensal=0):
+                 limiteChequeEspecial,tarifaMensal):
         super().__init__(numero, saldo, agencia)
         self.limiteChequeEspecial = limiteChequeEspecial
         self.tarifaMensal = tarifaMensal
@@ -61,8 +74,10 @@ class Conta_Corrente(Conta):
             if self._saldo < 0:
                 self.limiteChequeEspecial += self._saldo # O especial paga a diferença
                 self._saldo = 0
+                self.registrar_transacoes('SAQUE',valor)
                 flash(f"Saque de R$ {valor:.2f} realizado com sucesso (usou cheque especial)!", "success")
             else:
+                self.registrar_transacoes('SAQUE',valor)
                 flash(f"Saque de R$ {valor:.2f} realizado com sucesso!", "success")
 
     def cobrar_tarifa_mensal(self):
@@ -94,13 +109,15 @@ class Conta_Corrente(Conta):
                 self.limiteChequeEspecial += self._saldo
                 self._saldo = 0
             conta_destino._saldo += valor 
+            self.registrar_transacoes('PIX_ENVIADO',valor)
+            conta_destino.registrar_transacoes('PIX_RECEBIDO',valor)
             flash(f"Pix de R$ {valor:.2f} enviado com sucesso!", "success")
 
 class Conta_Poupança(Conta):
-    def __init__(self, numero, saldo, agencia, taxa_rendimento):
+    def __init__(self, numero, saldo, agencia, taxaRendimento):
         super().__init__(numero, saldo, agencia)
         #self.tipo = "poupança" para salvar nos json 
-        self.taxa_rendimento = taxa_rendimento
+        self.taxaRendimento = taxaRendimento
 
     def saque(self, valor):
         if valor <= 0:
@@ -109,14 +126,15 @@ class Conta_Poupança(Conta):
             flash("Saldo insuficiente para saque.", "danger")
         else:
              self._saldo -= valor
+             self.registrar_transacoes('SAQUE',valor)
              flash(f"Saque de R$ {valor:.2f} realizado com sucesso!", "success")
     
     def aplicar_rendimento(self,meses):
-        rendimento = calcular_juros_compostos(self._saldo,self.taxa_rendimento,meses)
+        rendimento = calcular_juros_compostos(self._saldo,self.taxaRendimento,meses)
         self._saldo += rendimento
 
     def consultar_projecao_rendimento(self,meses):
-        rendimento = calcular_juros_compostos(self._saldo,self.taxa_rendimento,meses)
+        rendimento = calcular_juros_compostos(self._saldo,self.taxaRendimento,meses)
         return self._saldo + rendimento
 
     def resgate_total(self):
@@ -132,5 +150,7 @@ class Conta_Poupança(Conta):
             else:
                 self._saldo -= valor
                 conta_destino._saldo += valor 
+                self.registrar_transacoes('PIX_ENVIADO',valor)
+                conta_destino.registrar_transacoes('PIX_RECEBIDO',valor)
                 flash(f"Pix de R$ {valor:.2f} enviado com sucesso!", "success")
     

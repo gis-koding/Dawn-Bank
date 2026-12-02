@@ -35,7 +35,7 @@ class Cliente:
     def remover_conta(self, numconta): 
         '''NOVO MÉTODO: PRECISO CHECAR NUMCONTA pq no diagrama de classes está como numero'''
         for conta in self.contas:
-            if numconta == conta.numconta:
+            if numconta == conta.numero:
                 self.contas.remove(conta)
                 return #retorna void; 
 
@@ -47,5 +47,5 @@ class Cliente:
         '''transforma o objeto em dicionário'''
         dados = {"nome": self.nome, "cpf": self.cpf, "telefone": self.telefone, "email": self.email}
         if self.contas: # Se o cliente tiver pelo menos uma conta, pega o número da primeira
-            dados["numconta"] = self.contas[0].numconta
+            dados["numero"] = self.contas[0].numconta
         return dados
