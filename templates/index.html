@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -73,10 +74,25 @@
             font-weight: bold;
         }
 
-        .alert-success { background: #d4edda; color: #155724; }
-        .alert-danger { background: #f8d7da; color: #721c24; }
-        .alert-info { background: #d1ecf1; color: #0c5460; }
-        .alert-warning { background: #fff3cd; color: #856404; }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
 
         .user-card {
             background: #e9ecef;
@@ -112,7 +128,7 @@
 
     <h2>Banco Dawn</h2>
 
-    <!-- Mensagens -->
+    <!-- MENSAGENS -->
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}
             <div class="alert alert-{{ category }}">
@@ -129,181 +145,311 @@
 
     {% if cliente %}
 
+        <!-- ÁREA DO CLIENTE -->
+
         <div class="user-card">
 
             <h3>Bem-vindo, {{ cliente.nome }}!</h3>
 
-            <p><strong>CPF:</strong> {{ cliente.cpf }}</p>
+            <p>
+                <strong>CPF:</strong> {{ cliente.cpf }}
+            </p>
 
-           <h3>Minhas contas</h3>
+            <h3>Minhas contas</h3>
 
-{% for conta in contas %}
-    <div class="conta-card">
+            {% for conta in contas %}
 
-        <p><strong>Número:</strong> {{ conta.numero }}</p>
-        <p><strong>Saldo:</strong> R$ {{ "%.2f"|format(conta.saldo) }}</p>
+                <div class="conta-card">
 
-        {% if conta.tipo == "Conta_Corrente" %}
+                    <p>
+                        <strong>Número:</strong>
+                        {{ conta._numero }}
+                    </p>
 
-            <h4>Conta Corrente</h4>
+                    <p>
+                        <strong>Saldo:</strong>
+                        R$ {{ "%.2f"|format(conta._saldo) }}
+                    </p>
 
-            <form action="{{ url_for('Extrato') }}" method="POST">
-                <input type="hidden" name="numero_conta"
-                       value="{{ conta.numero }}">
+                    <!-- CONTA CORRENTE -->
 
-                <button type="submit">Consultar Extrato</button>
-            </form>
+                    {% if conta.__class__.__name__ == "Conta_Corrente" %}
 
-        {% elif conta.tipo == "Conta_Poupança" %}
+                        <h4>Conta Corrente</h4>
 
-            <h4>Conta Poupança</h4>
+                        <form action="/extrato" method="POST">
 
-            <form action="{{ url_for('Projecao') }}" method="POST">
+                            <input
+                                type="hidden"
+                                name="numero_conta"
+                                value="{{ conta._numero }}"
+                            >
 
-                <input type="hidden" name="numero_conta"
-                       value="{{ conta.numero }}">
+                            <button type="submit">
+                                Consultar Extrato
+                            </button>
 
-                <label>Projetar rendimento (meses):</label>
-                <input type="number" name="meses" min="1" required>
+                        </form>
 
-                <button type="submit">Projetar Rendimento</button>
+                    <!-- CONTA POUPANÇA -->
 
-            </form>
+                    {% elif conta.__class__.__name__ == "Conta_Poupança" %}
 
-        {% endif %}
+                        <h4>Conta Poupança</h4>
 
-    </div>
-{% else %}
-    <p>Nenhuma conta cadastrada.</p>
-{% endfor %}
+                        <form action="/projecao" method="POST">
 
-            <a href="{{ url_for('Sair') }}" class="btn-logout">
+                            <input
+                                type="hidden"
+                                name="numero_conta"
+                                value="{{ conta._numero }}"
+                            >
+
+                            <label>Projetar rendimento (meses):</label>
+
+                            <input
+                                type="number"
+                                name="meses"
+                                min="1"
+                                required
+                            >
+
+                            <button type="submit">
+                                Projetar Rendimento
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhuma conta cadastrada.</p>
+
+            {% endfor %}
+
+            <a href="/sair" class="btn-logout">
                 Sair
             </a>
 
         </div>
 
+
         <!-- DEPÓSITO -->
+
         <div class="form-section">
 
             <h3>Depósito</h3>
 
-            <form action="{{ url_for('Deposito') }}" method="POST">
+            <form action="/deposito" method="POST">
 
                 <label>Conta:</label>
 
                 <select name="numero_conta" required>
+
                     {% for conta in contas %}
-                        <option value="{{ conta.numero }}">
-                            {{ conta.numero }}
+
+                        <option value="{{ conta._numero }}">
+                            {{ conta._numero }}
                         </option>
+
                     {% endfor %}
+
                 </select>
 
                 <label>Valor (R$):</label>
-                <input type="text" name="valor" placeholder="100,00" required>
 
-                <button type="submit">Depositar</button>
+                <input
+                    type="text"
+                    name="valor"
+                    placeholder="100,00"
+                    required
+                >
+
+                <button type="submit">
+                    Depositar
+                </button>
 
             </form>
+
         </div>
 
+
         <!-- SAQUE -->
+
         <div class="form-section">
 
             <h3>Saque</h3>
 
-            <form action="{{ url_for('Saque') }}" method="POST">
+            <form action="/saque" method="POST">
 
                 <label>Conta:</label>
 
                 <select name="numero_conta" required>
+
                     {% for conta in contas %}
-                        <option value="{{ conta.numero }}">
-                            {{ conta.numero }}
+
+                        <option value="{{ conta._numero }}">
+                            {{ conta._numero }}
                         </option>
+
                     {% endfor %}
+
                 </select>
 
                 <label>Valor (R$):</label>
-                <input type="text" name="valor" placeholder="50,00" required>
 
-                <button type="submit">Sacar</button>
+                <input
+                    type="text"
+                    name="valor"
+                    placeholder="50,00"
+                    required
+                >
+
+                <button type="submit">
+                    Sacar
+                </button>
 
             </form>
+
         </div>
 
+
         <!-- PIX -->
+
         <div class="form-section">
 
             <h3>Pix / Transferência</h3>
 
-            <form action="{{ url_for('Pix') }}" method="POST">
+            <form action="/pix" method="POST">
 
                 <label>Conta de origem:</label>
 
                 <select name="numero_conta" required>
+
                     {% for conta in contas %}
-                        <option value="{{ conta.numero }}">
-                            {{ conta.numero }}
+
+                        <option value="{{ conta._numero }}">
+                            {{ conta._numero }}
                         </option>
+
                     {% endfor %}
+
                 </select>
 
                 <label>CPF do destino:</label>
-                <input type="text" name="destino" placeholder="00000000000" required>
+
+                <input
+                    type="text"
+                    name="destino"
+                    placeholder="00000000000"
+                    required
+                >
 
                 <label>Número da conta de destino:</label>
-                <input type="text" name="conta_destino" placeholder="10020-0" required>
+
+                <input
+                    type="text"
+                    name="conta_destino"
+                    placeholder="10020-0"
+                    required
+                >
 
                 <label>Valor (R$):</label>
-                <input type="text" name="valor" placeholder="25,00" required>
 
-                <button type="submit">Enviar Pix</button>
+                <input
+                    type="text"
+                    name="valor"
+                    placeholder="25,00"
+                    required
+                >
+
+                <button type="submit">
+                    Enviar Pix
+                </button>
 
             </form>
+
         </div>
+
 
     {% else %}
 
+
         <!-- LOGIN -->
+
         <div class="form-section">
 
             <h3>Entrar na Conta</h3>
 
-            <form action="{{ url_for('Entrar') }}" method="POST">
+            <form action="/entrar" method="POST">
 
                 <label>CPF:</label>
-                <input type="text" name="cpf" placeholder="Digite seu CPF" required>
 
-                <button type="submit">Entrar</button>
+                <input
+                    type="text"
+                    name="cpf"
+                    placeholder="Digite seu CPF"
+                    required
+                >
+
+                <button type="submit">
+                    Entrar
+                </button>
 
             </form>
+
         </div>
 
+
         <!-- CADASTRO -->
+
         <div class="form-section">
 
             <h3>Registrar Novo Cliente</h3>
 
-            <form action="{{ url_for('Registrar') }}" method="POST">
+            <form action="/registrar" method="POST">
 
                 <label>Nome:</label>
-                <input type="text" name="nome" placeholder="Digite seu nome completo" required>
+
+                <input
+                    type="text"
+                    name="nome"
+                    placeholder="Digite seu nome completo"
+                    required
+                >
 
                 <label>CPF:</label>
-                <input type="text" name="cpf" placeholder="Digite seu CPF" required>
+
+                <input
+                    type="text"
+                    name="cpf"
+                    placeholder="Digite seu CPF"
+                    required
+                >
 
                 <label>Tipo de Conta:</label>
 
                 <select name="tipo" required>
-                    <option value="corrente">Conta Corrente</option>
-                    <option value="poupança">Conta Poupança</option>
+
+                    <option value="corrente">
+                        Conta Corrente
+                    </option>
+
+                    <option value="poupança">
+                        Conta Poupança
+                    </option>
+
                 </select>
 
-                <button type="submit">Cadastrar e Entrar</button>
+                <button type="submit">
+                    Cadastrar e Entrar
+                </button>
 
             </form>
+
         </div>
 
     {% endif %}

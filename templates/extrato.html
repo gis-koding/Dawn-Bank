@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Extrato - Banco Dawn</title>
+</head>
+<body>
+
+    <h2>Extrato Bancário</h2>
+
+    <p><strong>Conta:</strong> {{ extrato.numero }}</p>
+    <p><strong>Saldo:</strong> R$ {{ "%.2f"|format(extrato.saldo) }}</p>
+
+    <h3>Movimentações</h3>
+
+    {% for transacao in extrato.transacoes %}
+
+        <div>
+            <p><strong>Tipo:</strong> {{ transacao.tipo }}</p>
+            <p><strong>Valor:</strong> R$ {{ "%.2f"|format(transacao.valor) }}</p>
+            <p><strong>Data:</strong> {{ transacao.data }}</p>
+            <hr>
+        </div>
+
+    {% else %}
+
+        <p>Nenhuma movimentação registrada.</p>
+
+    {% endfor %}
+
+    <a href="{{ url_for('index') }}">Voltar</a>
+
+</body>
+</html>
