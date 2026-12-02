@@ -1,9 +1,10 @@
 '''novo agencia.py refatorado:'''
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
-from biblioteca import *
 from cliente import Cliente
 from conta import Conta_Corrente, Conta_Poupança
+import biblioteca
+from biblioteca import cpf_com_pontinhos
 
 agencia = Blueprint('agencia', __name__)
 
@@ -11,150 +12,104 @@ agencia = Blueprint('agencia', __name__)
 #Seção: Cadastramento
 
 class Agencia:
+    
     def __init__(self): #agencia unica
-        self.numero = "01"
-        self.clientes = [] #lista dos clientes
-        self.contas = [] #lista das contas
+        self.numero = "0001"
+        self.clientes = [] 
+        '''self.contas deixa de existir'''
+        self.nome = "" 
+        self.endereco = "" 
+        self.dados_json = [] #garantindo as outras 14 agencias do json
+        self.posicao = self.ultima_conta = 0 
+        '''posicao: lugar da agencia 0001 no json, preenchido no carregar_json'''
 
-    #parte de validar o cpf
-    #os créditos vão para como a Receita Federal valida e cria cpfs.
-    def validar_cpf(self, cpf):
-        #Verifica se o cpf está no formato padrão.
-        #formatação de cpf adicionada na biblioteca
-        if len(cpf) != 11 or not cpf.isdigit():
-            return False #não permitido
-        #se for permitido, hora de verificar os dígitos
-        digitos = []
-        for numero in cpf:
-            digitos.append(int(numero))
-
-        tudo_igual = True #flag, para mudar no for
-        for inteiro in digitos:
-            if digitos[0] != inteiro:
-                tudo_igual = False #checo se tem digitos diferentes;
-        if tudo_igual:
-            return False #não é válido !
-        #primeira verificação, digito1
-        soma = 0
-        peso = 10 #faz parte da soma, é 10 e decresce;
-        for i in range(0,9):
-            soma += digitos[i] * peso
-            peso -= 1 #para decrescer o 10
-        resto1 = soma % 11 #mesma etapa
-        if resto1 < 2:
-            digito1 = 0 #primeiro digito verificador
-        else:
-            digito1 = 11 - resto1
-
-        #segunda verificação, para digito2
-        soma2 = 0
-        peso2 = 11
-        for a in range(0,10):
-            soma2 += digitos[a] * peso2
-            peso2 -= 1
-        resto2 = soma2 % 11
-        if resto2 < 2:
-            digito2 = 0 #segundo digito verificador
-        else:
-            digito2 = 11 - resto2
-
-        if digito1 == digitos[9] and digito2 == digitos[10]: #digito 10 e 11
-            return True #é válido
-        else:
-            return False #não é válido
-
-    #poo -> json; importante para transformar os objetos em json
     def carregar_json(self):
-        #Lê os JSON
+        self.dados_json = biblioteca.ler_json() #le o arquivo uma unica vez, ao iniciar
         self.clientes = []
-        self.contas = []
+        self.posicao = len(self.dados_json) #se a 0001 nao existir no json, ela vai para o final
+        self.ultima_conta = 0
 
-        for cpf, dados in acessar_clientes().items():
-            self.clientes.append(Cliente(dados["nome"], cpf))
-
-        #dicionário só para achar o titular rápido
-        por_cpf = {cliente.cpf: cliente for cliente in self.clientes}
-        #factory method: pega o objeto a partir do json
-        for numconta, dados in acessar_contas().items():
-            titular = por_cpf.get(dados["titular"])
-            if titular is None: #conta sem dono no json, ignora
-                continue
-            ##Convertendo o dicionário do JSON em um objeto de Conta
-            conta = self._dict_para_conta(numconta, dados, titular)
-            if conta is None: #tipo inválido no json, ignora
-                continue
-            #'dados' do json do numero de conta associado ao titular
-            self.contas.append(conta)
-            titular.contas.append(conta)
+        for posicao in range(len(self.dados_json)): #passa por cada agencia do json
+            dados_agencia = self.dados_json[posicao]
+            for dados_cliente in dados_agencia["clientes"]: #acha o maior numero de conta entre as 15 agencias
+                for dados_conta in dados_cliente["contas"]:
+                    base = int(dados_conta["numero"].split("-")[0]) #"10020-3" vira 10020, tira o digito depois do traco
+                    if base > self.ultima_conta:
+                        self.ultima_conta = base
+            if dados_agencia["numero"] == self.numero: #so a 0001 vira objeto
+                self.posicao = posicao #guarda onde a 0001 estava na lista do json
+                self.nome = dados_agencia["nome"]
+                self.endereco = dados_agencia["endereco"]
+                for dados_cliente in dados_agencia["clientes"]: #cada cliente da 0001
+                    self.clientes.append(self._dict_para_cliente(dados_cliente))
 
     def salvar_json(self):
-        '''Grava tudo nos JSON. O to_dict transforma em dicionario para salvar no json, só isso'''
-        salvar_clientes({cliente.cpf: cliente.to_dict() for cliente in self.clientes})
-        salvar_contas({conta.numconta: self.conta_para_dict(conta) for conta in self.contas})
-
-    def _dict_para_conta(self, numconta, dados, titular):
-        '''Do JSON para o objeto: escolhe o tipo de conta, corrente ou poupança!'''
-        tipo = dados["tipo"]
-        if tipo == "corrente":
-            return Conta_Corrente(titular, numconta, dados["saldo"], dados.get("especial", 200))
-        elif tipo in ("poupança", "poupanca"):
-            return Conta_Poupança(titular, numconta, dados["saldo"])
+        if self.posicao == len(self.dados_json): #0001 nao estava no arquivo, entra no final
+            self.dados_json.append(self.to_dict())
         else:
-            print(f"Conta {numconta} ignorada: tipo desconhecido '{tipo}'.")
+            self.dados_json[self.posicao] = self.to_dict() #troca so a 0001, as outras 14 ficam como estavam
+        biblioteca.salvar_json(self.dados_json)
+
+
+    def _dict_para_cliente(self, dados):
+        cliente = Cliente(dados["nome"], dados["cpf"], dados["telefone"], dados["email"]) #cria o cliente com os dados pessoais
+        for dados_conta in dados["contas"]: #cada conta desse cliente
+            conta = self._dict_para_conta(dados_conta) #cria corrente ou poupanca conforme o tipo
+            if conta is not None: #tipo desconhecido volta None e a conta e ignorada
+                cliente.adicionar_conta(conta)
+        return cliente
+
+    def to_dict(self):
+        lista_clientes = []
+        for cliente in self.clientes:
+            lista_clientes.append(cliente.to_dict())
+        return {"numero": self.numero, "nome": self.nome, "endereco": self.endereco, "clientes": lista_clientes}
+
+    def _dict_para_conta(self, dados):
+        if dados["tipo"] == "ContaCorrente":
+            conta = Conta_Corrente(dados["numero"], dados["saldo"], self, dados["limiteChequeEspecial"], dados["tarifaMensal"])
+            conta.chaves_pix = dados["chavesPix"]
+        elif dados["tipo"] == "ContaPoupanca":
+            conta = Conta_Poupança(dados["numero"], dados["saldo"], self, dados["taxaRendimento"])
+        else:
+            print(f"Conta {dados['numero']} ignorada: tipo desconhecido '{dados['tipo']}'.")
             return None
+        conta.transacoes = dados["transacoes"]
+        return conta
 
-    def conta_para_dict(self, conta):
-        '''Do objeto para o JSON.'''
-        dados = {"titular": conta.titular.cpf, "numconta": conta.numconta, "saldo": conta.saldo, "tipo": conta.tipo}
-        if conta.tipo == "corrente":
-            dados["especial"] = conta.especial #o cheque especial também precisa ser guardado
-        return dados
 
-    def adicionar_cliente(self, nome, cpf):
+    '''!Novos métodos do diagrama de Classes!'''
+    def adicionar_cliente(self, cliente):
         '''Adiciona cliente. Devolve o Cliente, ou None se já existia.'''
-        if self.buscar_cliente(cpf) is not None:
+        if self.buscar_cliente(cliente.cpf) is not None:
             print("Cliente já cadastrado") #evita cliente repetido
             return None
-
-        cliente = Cliente(nome, cpf)
         self.clientes.append(cliente)
         return cliente
 
-    #cadastroclientes direto no html
+    def adicionar_cliente_por_cpf(self, cpf):
+        cliente = Cliente("", cpf, "", "")
+        return self.adicionar_cliente(cliente)
+
+    '''métodos das etapas anteriores:'''
+    #cadastroclientes direto no html => etapa do diagrama de classes virou adicionar_cliente !
     #obs: o abrir_conta é o antigo CriarConta, preciso para definir se corrente ou poupança !
     def abrir_conta(self, cliente, tipo, saldo_inicial=0.13):
 
         tipo = tipo.lower() #deixa tudo minusculo
-
-        if tipo == "corrente":
-            prefixo = "02"
-        elif tipo in ("poupanca", "poupança"):
-            prefixo = "03"
-        else:
+        if tipo not in ("corrente", "poupanca", "poupança"):
             print(f"Tipo de conta '{tipo}' não é permitido.")
             return None
-        maior_numero = 0
-        for conta in self.contas:
-            numero_atual = int(conta.numconta[2:])
-            if numero_atual > maior_numero:
-                maior_numero = numero_atual
-                
-        proximo_numero = str(maior_numero + 1)
-        while len(proximo_numero) < 6:
-            proximo_numero = "0" + proximo_numero
-            
-        #Junta o prefixo com o número final
-        numconta = prefixo + proximo_numero
-        
-        if tipo == "corrente":
-            nova_conta = Conta_Corrente(cliente, numconta, saldo_inicial)
-        else:
-            nova_conta = Conta_Poupança(cliente, numconta, saldo_inicial)
-            
-        # Guarda em agencia e cliente
-        self.contas.append(nova_conta)
-        cliente.contas.append(nova_conta)
 
+        self.ultima_conta += 1
+        numconta = str(self.ultima_conta) + "-0"
+
+        if tipo == "corrente":
+            nova_conta = Conta_Corrente(numconta, saldo_inicial, self)
+        else:
+            nova_conta = Conta_Poupança(numconta, saldo_inicial, self)
+
+        cliente.adicionar_conta(nova_conta)
         return nova_conta
 
     #MÉTODO: apaga o cliente e as contas dele das listas
@@ -163,12 +118,8 @@ class Agencia:
         cliente = self.buscar_cliente(cpf)
         if cliente is None:
             return False
-
-        for conta in cliente.contas:
-            self.contas.remove(conta)
         self.clientes.remove(cliente)
         return True
-
     #Seção: Buscas / Consulta
 
     #MÉTODO: procura o cliente na lista
@@ -182,10 +133,23 @@ class Agencia:
     #MÉTODO: procura a conta na lista
     def buscar_conta(self, numconta):
         '''Devolve a Conta com esse número, ou None.'''
-        for conta in self.contas:
+        for conta in self.todas_as_contas():
             if conta.numconta == numconta:
                 return conta
         return None
+
+    '''novo método'''
+    '''Agencia não guarda mais as contas, quem guarda é cada Cliente'''
+    def todas_as_contas(self):
+        contas = []
+        for cliente in self.clientes:
+            for conta in cliente.get_contas():
+                contas.append(conta)
+        return contas
+
+    '''novo método do diagrama de classes:'''
+    def get_clientes(self):
+        return self.clientes
 
     #Seção: Listagem
 
@@ -205,23 +169,24 @@ class Agencia:
 
     #etapa 4
     def numero_de_contas(self):
-        return len(self.contas)
+        return len(self.todas_as_contas())
 
     def contas_saldo_positivo(self):
-        return [conta for conta in self.contas if conta.saldo > 0]
+        return [conta for conta in self.todas_as_contas() if conta.saldo > 0]
     #cada conta é um objeto Conta; o saldo vem de conta.saldo
 
     def maior_menor_saldo(self):
-        if not self.contas:  # se a lista estiver vazia
+        contas = self.todas_as_contas()
+        if not contas:  # se a lista estiver vazia
             print("Nenhuma conta cadastrada!")
             return None
 
-        saldos = [conta.saldo for conta in self.contas] #extraio os saldos
+        saldos = [conta.saldo for conta in contas] #extraio os saldos
 
         maior_saldo = max(saldos)
         menor_saldo = min(saldos)
 
-        for conta in self.contas:
+        for conta in self.todas_as_contas():
             if conta.saldo == maior_saldo:
                 maior = conta
             if conta.saldo == menor_saldo:
@@ -230,23 +195,19 @@ class Agencia:
         return maior, menor
 
     def saldo_total(self):
-        if not self.contas:
+        contas = self.todas_as_contas()
+        if not contas:
             print("Nenhuma conta cadastrada!")
             return None
-
-        saldos = [conta.saldo for conta in self.contas]
-        return sum(saldos) #evitei usar recursão para caso de teste com muitos dados rs
-
+ 
+        saldos = [conta.saldo for conta in contas]
+        return sum(saldos)
+ 
     def saldo_medio(self):
-        if not self.contas:
-            print("Nenhuma conta cadastrada!")
+        total = self.saldo_total()
+        if total is None:
             return None
-
-        total = self.saldo_total() #chama a outra função
-        quantidade = len(self.contas)
-
-        return total / quantidade
-
+        return total / self.numero_de_contas()
 
 #agencia unica !
 agencia_unica = Agencia()
@@ -325,9 +286,6 @@ def relatorios():
         maior_saldo=maior,
         menor_saldo=menor
     )
-
-
-
 
 
 '''antigo agencia.py:
@@ -551,4 +509,53 @@ def relatorios():
         maior_saldo = maior,
         menor_saldo = menor
     )
+
+
+    #parte de validar o cpf
+        #os créditos vão para como a Receita Federal valida e cria cpfs.
+        def validar_cpf(self, cpf):
+            #Verifica se o cpf está no formato padrão.
+            #formatação de cpf adicionada na biblioteca
+            if len(cpf) != 11 or not cpf.isdigit():
+                return False #não permitido
+            #se for permitido, hora de verificar os dígitos
+            digitos = []
+            for numero in cpf:
+                digitos.append(int(numero))
+    
+            tudo_igual = True #flag, para mudar no for
+            for inteiro in digitos:
+                if digitos[0] != inteiro:
+                    tudo_igual = False #checo se tem digitos diferentes;
+            if tudo_igual:
+                return False #não é válido !
+            #primeira verificação, digito1
+            soma = 0
+            peso = 10 #faz parte da soma, é 10 e decresce;
+            for i in range(0,9):
+                soma += digitos[i] * peso
+                peso -= 1 #para decrescer o 10
+            resto1 = soma % 11 #mesma etapa
+            if resto1 < 2:
+                digito1 = 0 #primeiro digito verificador
+            else:
+                digito1 = 11 - resto1
+    
+            #segunda verificação, para digito2
+            soma2 = 0
+            peso2 = 11
+            for a in range(0,10):
+                soma2 += digitos[a] * peso2
+                peso2 -= 1
+            resto2 = soma2 % 11
+            if resto2 < 2:
+                digito2 = 0 #segundo digito verificador
+            else:
+                digito2 = 11 - resto2
+    
+            if digito1 == digitos[9] and digito2 == digitos[10]: #digito 10 e 11
+                return True #é válido
+            else:
+                return False #não é válido
+    
     ''' 
