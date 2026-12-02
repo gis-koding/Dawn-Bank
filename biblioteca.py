@@ -26,8 +26,8 @@ def cpf_com_pontinhos(cpf):
         return cpf #só numero e com 11 digitos
     return cpf_formatado[:3] + "." + cpf_formatado[3:6] + "." + cpf_formatado[6:9] + "-" + cpf_formatado[9:]
 
-    
-
+def calcular_juros_compostos(capital,taxa,periodo): #taxa em decimais
+    return capital * (1 + taxa) ** periodo
 
 '''reformulando o cpf com pontinhos: recebe 123.456.789-68 como str continua como str:
 return cpf.replace(".","").replace("-","").replace(" ", "") #com ponto -> sem ponto, limpissimo'''
