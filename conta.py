@@ -170,6 +170,6 @@ class Conta_Poupança(Conta):
         "tipo": "ContaPoupanca",
         "numero": self._numero,
         "saldo": self._saldo,
-        "taxaRendimento": self.taxa_rendimento,
+        "taxaRendimento": self.taxaRendimento,
         "transacoes": self.transacoes
     }

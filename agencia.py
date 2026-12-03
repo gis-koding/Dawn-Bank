@@ -4,12 +4,12 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from cliente import Cliente
 from conta import Conta_Corrente, Conta_Poupança
 import biblioteca
-from biblioteca import cpf_com_pontinhos
+from biblioteca import cpf_com_pontinhos, salvar_json
 
 agencia = Blueprint('agencia', __name__)
 
-#obs: as funções agora começam por minusculo por padronização
-#Seção: Cadastramento
+#obs: as funções agora começam por minusculo por padronização (etapa anterior)
+#etapa 5.1: os métodos estão no formato novo_formato_do_metodo
 
 class Agencia:
     
@@ -24,25 +24,27 @@ class Agencia:
         '''posicao: lugar da agencia 0001 no json, preenchido no carregar_json'''
 
     def carregar_json(self):
-        self.dados_json = biblioteca.ler_json() #le o arquivo uma unica vez, ao iniciar
+
+        self.dados_json = biblioteca.ler_json()
         self.clientes = []
-        self.posicao = len(self.dados_json) #se a 0001 nao existir no json, ela vai para o final
+        self.posicao = len(self.dados_json)
         self.ultima_conta = 0
 
-        for posicao in range(len(self.dados_json)): #passa por cada agencia do json
+        for posicao in range(len(self.dados_json)):
             dados_agencia = self.dados_json[posicao]
-            for dados_cliente in dados_agencia["clientes"]: #acha o maior numero de conta entre as 15 agencias
-                for dados_conta in dados_cliente["contas"]:
-                    base = int(dados_conta["numero"].split("-")[0]) #"10020-3" vira 10020, tira o digito depois do traco
+            for dados_cliente in dados_agencia["clientes"]:
+                for dados_conta in dados_cliente.get("contas") or []:
+                    base = int(dados_conta["numero"].split("-")[0])
                     if base > self.ultima_conta:
                         self.ultima_conta = base
-            if dados_agencia["numero"] == self.numero: #so a 0001 vira objeto
-                self.posicao = posicao #guarda onde a 0001 estava na lista do json
+            if dados_agencia["numero"] == self.numero:
+                self.posicao = posicao
                 self.nome = dados_agencia["nome"]
                 self.endereco = dados_agencia["endereco"]
-                for dados_cliente in dados_agencia["clientes"]: #cada cliente da 0001
+                for dados_cliente in dados_agencia["clientes"]:
                     self.clientes.append(self._dict_para_cliente(dados_cliente))
 
+    
     def salvar_json(self):
         if self.posicao == len(self.dados_json): #0001 nao estava no arquivo, entra no final
             self.dados_json.append(self.to_dict())
@@ -53,7 +55,7 @@ class Agencia:
 
     def _dict_para_cliente(self, dados):
         cliente = Cliente(dados["nome"], dados["cpf"], dados["telefone"], dados["email"]) #cria o cliente com os dados pessoais
-        for dados_conta in dados["contas"]: #cada conta desse cliente
+        for dados_conta in dados.get("contas") or []: #cada conta desse cliente
             conta = self._dict_para_conta(dados_conta) #cria corrente ou poupanca conforme o tipo
             if conta is not None: #tipo desconhecido volta None e a conta e ignorada
                 cliente.adicionar_conta(conta)
@@ -62,13 +64,14 @@ class Agencia:
     def to_dict(self):
         lista_clientes = []
         for cliente in self.clientes:
-            lista_clientes.append(cliente.to_dict())
+            lista_clientes.append({"nome": cliente.nome, "cpf": cliente.cpf, "telefone": cliente.telefone, 
+                                   "email": cliente.email, "contas": [conta.to_dict() for conta in cliente.get_contas()]})
         return {"numero": self.numero, "nome": self.nome, "endereco": self.endereco, "clientes": lista_clientes}
 
     def _dict_para_conta(self, dados):
         if dados["tipo"] == "ContaCorrente":
             conta = Conta_Corrente(dados["numero"], dados["saldo"], self, dados["limiteChequeEspecial"], dados["tarifaMensal"])
-            conta.chaves_pix = dados["chavesPix"]
+            conta.chavesPix = dados["chavesPix"]
         elif dados["tipo"] == "ContaPoupanca":
             conta = Conta_Poupança(dados["numero"], dados["saldo"], self, dados["taxaRendimento"])
         else:
@@ -81,14 +84,15 @@ class Agencia:
     '''!Novos métodos do diagrama de Classes!'''
     def adicionar_cliente(self, cliente):
         '''Adiciona cliente. Devolve o Cliente, ou None se já existia.'''
-        if self.buscar_cliente(cliente.cpf) is not None:
+        cliente.cpf = cpf_com_pontinhos(cliente.cpf)
+        if self.buscar_cliente(cpf_com_pontinhos(cliente.cpf)) is not None:
             print("Cliente já cadastrado") #evita cliente repetido
             return None
         self.clientes.append(cliente)
         return cliente
 
     def adicionar_cliente_por_cpf(self, cpf):
-        cliente = Cliente("", cpf, "", "")
+        cliente = Cliente("", cpf_com_pontinhos(cpf), "", "")
         return self.adicionar_cliente(cliente)
 
     '''métodos das etapas anteriores:'''
@@ -115,18 +119,19 @@ class Agencia:
     #MÉTODO: apaga o cliente e as contas dele das listas
     def excluir_cliente(self, cpf):
         '''Remove o cliente e todas as contas dele. Devolve True se excluiu.'''
-        cliente = self.buscar_cliente(cpf)
+        cliente = self.buscar_cliente(cpf_com_pontinhos(cpf))
         if cliente is None:
             return False
         self.clientes.remove(cliente)
         return True
+    
     #Seção: Buscas / Consulta
-
     #MÉTODO: procura o cliente na lista
     def buscar_cliente(self, cpf):
         '''Devolve o Cliente com esse cpf, ou None.'''
+        cpf_formatado = cpf_com_pontinhos(cpf)
         for cliente in self.clientes:
-            if cliente.cpf == cpf:
+            if cliente.cpf == cpf_formatado:
                 return cliente
         return None
 
@@ -139,8 +144,9 @@ class Agencia:
         return None
 
     '''novo método'''
-    '''Agencia não guarda mais as contas, quem guarda é cada Cliente'''
+    
     def todas_as_contas(self):
+        '''Agencia não guarda mais as contas, quem guarda é cada Cliente'''
         contas = []
         for cliente in self.clientes:
             for conta in cliente.get_contas():
@@ -153,7 +159,8 @@ class Agencia:
 
     #Seção: Listagem
 
-    #listagem de clientes e contas automatica no html
+    #listagem de clientes e contas automatica no html (etapa anterior)
+    '''mantemos esses métodos das etapas anteriores'''
 
     def lista_de_agencias(self): #etapa4
         '''Só existe 1 agência.'''

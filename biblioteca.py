@@ -12,7 +12,7 @@ def ler_json():
 def salvar_json(dados_bank):
     with open(arquivo_json, "w", encoding="utf-8") as arquivo:
         json.dump(dados_bank, arquivo, ensure_ascii=False, indent=2)
-'''indent = identação do json, para ficar mais bonitinho né'''
+'''indent = identação do json, para ficar visualmente melhor'''
 
 
 def decimal_ao_jeito_brasileiro(numero): 

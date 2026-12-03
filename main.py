@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 from biblioteca import cpf_com_pontinhos, decimal_ao_jeito_brasileiro
 from agencia import agencia, agencia_unica
 from cliente import Cliente
+import conta
 
 #agora o main só precisa do agencia unica
 app = Flask(__name__)
