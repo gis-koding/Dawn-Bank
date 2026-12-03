@@ -110,6 +110,8 @@
 
     <!-- Listagem de Contas -->
     <h3>Lista de Contas</h3>
+        <!-- Listagem de Contas -->
+    <h3>Lista de Contas</h3>
     <table>
         <tr>
             <th>Conta</th>
@@ -117,13 +119,15 @@
             <th>Tipo</th>
             <th>Saldo</th>
         </tr>
-        {% for conta in contas %}
-        <tr>
-            <td>{{ conta.numconta }}</td>
-            <td>{{ conta.titular.cpf }}</td>
-            <td>{{ conta.tipo }}</td>
-            <td>R$ {{ "%.2f"|format(conta.saldo) }}</td>
-        </tr>
+        {% for cliente in clientes %}
+            {% for conta in cliente.contas %}
+            <tr>
+                <td>{{ conta.numconta }}</td>
+                <td>{{ cliente.cpf }}</td> <!-- ✅ Agora usa o CPF do cliente -->
+                <td>{{ conta.tipo }}</td>
+                <td>R$ {{ "%.2f"|format(conta.saldo) }}</td>
+            </tr>
+            {% endfor %}
         {% endfor %}
     </table>
 
