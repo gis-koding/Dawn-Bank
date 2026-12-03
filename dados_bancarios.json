@@ -9,959 +9,5006 @@
         "cpf": "100.000.016-86",
         "telefone": "(51) 99505-9666",
         "email": "fernanda.almeida.fernandes16@email.com",
-        "numero": "10020-3"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10020-3",
+            "saldo": 21992.39,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 2694.74,
+                "data": "2026-09-04"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 23328.02,
+                "data": "2026-09-23"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 1359.11,
+                "data": "2026-10-19"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10021-4",
+            "saldo": 3112.85,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3189.71,
+                "data": "2026-09-06"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 6796.88,
+                "data": "2026-10-05"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 67.55,
+                "data": "2026-10-13"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6652.47,
+                "data": "2026-10-20"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gustavo Pereira Gomes",
         "cpf": "100.000.025-77",
         "telefone": "(41) 97815-3414",
         "email": "gustavo.pereira.gomes25@email.com",
-        "numero": "10032-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10032-6",
+            "saldo": 26910.74,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24606.43,
+                "data": "2026-01-07"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2304.31,
+                "data": "2026-06-07"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Soares Silva",
         "cpf": "100.000.045-10",
         "telefone": "(81) 98892-7770",
         "email": "letícia.soares.silva45@email.com",
-        "numero": "10057-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10057-4",
+            "saldo": 4532.57,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 15754.53,
+                "data": "2026-03-05"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2838.25,
+                "data": "2026-09-03"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 8383.71,
+                "data": "2026-09-24"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Yasmin Rocha Fernandes",
         "cpf": "100.000.064-83",
         "telefone": "(11) 99494-5381",
         "email": "yasmin.rocha.fernandes64@email.com",
-        "numero": "10085-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10085-5",
+            "saldo": 16209.78,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17716.12,
+                "data": "2026-06-10"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 2853.29,
+                "data": "2026-08-05"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 4359.63,
+                "data": "2026-09-30"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Daniela Costa Oliveira",
         "cpf": "100.000.073-74",
         "telefone": "(81) 99646-3827",
         "email": "daniela.costa.oliveira73@email.com",
-        "numero": "10097-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10097-8",
+            "saldo": 2321.07,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24779.16,
+                "data": "2026-02-20"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 2753.08,
+                "data": "2026-05-26"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 9123.78,
+                "data": "2026-08-08"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 10581.23,
+                "data": "2026-08-14"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Camila Soares Oliveira",
         "cpf": "100.000.075-36",
         "telefone": "(71) 99082-6928",
         "email": "camila.soares.oliveira75@email.com",
-        "numero": "10099-1"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10099-1",
+            "saldo": 10828.79,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4740.96,
+                "data": "2026-07-14"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4916.44,
+                "data": "2026-07-29"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1171.39,
+                "data": "2026-10-11"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Carlos Gomes Souza",
         "cpf": "100.000.076-17",
         "telefone": "(81) 99210-9626",
         "email": "carlos.gomes.souza76@email.com",
-        "numero": "10100-2"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10100-2",
+            "saldo": 25923.18,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21971.62,
+                "data": "2026-01-03"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 945.19,
+                "data": "2026-05-22"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 3006.37,
+                "data": "2026-10-07"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10101-3",
+            "saldo": 28029.26,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24254.92,
+                "data": "2026-01-07"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3774.34,
+                "data": "2026-07-24"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Mariana Pereira Martins",
         "cpf": "100.000.079-60",
         "telefone": "(21) 98535-4678",
         "email": "mariana.pereira.martins79@email.com",
-        "numero": "10105-7"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10105-7",
+            "saldo": 21059.82,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21059.82,
+                "data": "2025-12-18"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Helena Souza Alves",
         "cpf": "100.000.092-37",
         "telefone": "(31) 97969-9094",
         "email": "helena.souza.alves92@email.com",
-        "numero": "10120-4"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10120-4",
+            "saldo": 16611.57,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 11951.44,
+                "data": "2026-02-06"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1580.99,
+                "data": "2026-07-16"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3079.14,
+                "data": "2026-10-24"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Almeida Rocha",
         "cpf": "100.000.108-39",
         "telefone": "(51) 99943-4050",
         "email": "fernanda.almeida.rocha108@email.com",
-        "numero": "10144-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10144-1",
+            "saldo": 8754.14,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 19873.81,
+                "data": "2026-01-29"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 918.7,
+                "data": "2026-06-05"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 12038.37,
+                "data": "2026-07-07"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10145-2",
+            "saldo": 13538.52,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12197.63,
+                "data": "2026-07-11"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1340.89,
+                "data": "2026-09-16"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Larissa Ferreira Rocha",
         "cpf": "100.000.115-68",
         "telefone": "(71) 99276-9120",
         "email": "larissa.ferreira.rocha115@email.com",
-        "numero": "10156-4"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10156-4",
+            "saldo": 17146.31,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 19752.21,
+                "data": "2026-06-05"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1913.48,
+                "data": "2026-07-01"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1242.79,
+                "data": "2026-09-19"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 5762.17,
+                "data": "2026-10-08"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Eduardo Oliveira Pereira",
         "cpf": "100.000.164-46",
         "telefone": "(61) 98623-9412",
         "email": "eduardo.oliveira.pereira164@email.com",
-        "numero": "10216-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10216-1",
+            "saldo": 5540.69,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4762.88,
+                "data": "2026-07-23"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6874.09,
+                "data": "2026-08-18"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 6096.28,
+                "data": "2026-09-13"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10217-2",
+            "saldo": 792.94,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 792.94,
+                "data": "2026-07-25"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Tatiana Gomes Ferreira",
         "cpf": "100.000.169-50",
         "telefone": "(79) 97155-2478",
         "email": "tatiana.gomes.ferreira169@email.com",
-        "numero": "10224-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10224-0",
+            "saldo": 2680.32,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 988.24,
+                "data": "2026-03-16"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1692.08,
+                "data": "2026-06-11"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Yasmin Martins Santos",
         "cpf": "100.000.181-47",
         "telefone": "(71) 98357-4892",
         "email": "yasmin.martins.santos181@email.com",
-        "numero": "10239-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10239-6",
+            "saldo": 24776.1,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 23060.46,
+                "data": "2026-05-09"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 4870.66,
+                "data": "2026-07-13"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1722.44,
+                "data": "2026-08-30"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4863.86,
+                "data": "2026-09-18"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10240-7",
+            "saldo": 21770.73,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18355.59,
+                "data": "2026-01-10"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 1156.35,
+                "data": "2026-07-25"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4571.49,
+                "data": "2026-08-03"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Lima Oliveira",
         "cpf": "100.000.184-90",
         "telefone": "(51) 97112-7333",
         "email": "fernanda.lima.oliveira184@email.com",
-        "numero": "10243-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10243-1",
+            "saldo": 24903.81,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21499.22,
+                "data": "2025-12-19"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 3404.59,
+                "data": "2026-09-08"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Martins Carvalho",
         "cpf": "100.000.191-19",
         "telefone": "(79) 98570-1076",
         "email": "olivia.martins.carvalho191@email.com",
-        "numero": "10252-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10252-1",
+            "saldo": 8649.91,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "SAQUE",
+                "valor": 9751.24,
+                "data": "2026-07-03"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18401.15,
+                "data": "2026-11-08"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10253-2",
+            "saldo": 18179.57,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17491.36,
+                "data": "2026-05-23"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 688.21,
+                "data": "2026-08-09"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Pedro Santos Oliveira",
         "cpf": "100.000.200-44",
         "telefone": "(51) 99682-6148",
         "email": "pedro.santos.oliveira200@email.com",
-        "numero": "10264-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10264-4",
+            "saldo": 15566.17,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24458.44,
+                "data": "2025-12-08"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 8892.27,
+                "data": "2026-05-23"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10265-5",
+            "saldo": 16867.08,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16760.91,
+                "data": "2025-12-22"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 679.67,
+                "data": "2026-06-04"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 785.84,
+                "data": "2026-06-26"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gustavo Ribeiro Soares",
         "cpf": "100.000.212-88",
         "telefone": "(81) 98825-8975",
         "email": "gustavo.ribeiro.soares212@email.com",
-        "numero": "10284-6"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10284-6",
+            "saldo": 9226.26,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 878.6,
+                "data": "2026-07-01"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8347.66,
+                "data": "2026-10-04"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Martins Almeida",
         "cpf": "100.000.214-40",
         "telefone": "(71) 98773-6183",
         "email": "olivia.martins.almeida214@email.com",
-        "numero": "10287-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10287-0",
+            "saldo": 13603.44,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 13603.44,
+                "data": "2025-12-22"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Thiago Rodrigues Rodrigues",
         "cpf": "100.000.246-27",
         "telefone": "(81) 97698-1468",
         "email": "thiago.rodrigues.rodrigues246@email.com",
-        "numero": "10332-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10332-0",
+            "saldo": 8937.98,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21579.04,
+                "data": "2026-06-02"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 7062.44,
+                "data": "2026-06-30"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 5578.62,
+                "data": "2026-10-12"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10333-1",
+            "saldo": 20714.86,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 22768.62,
+                "data": "2026-03-14"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1573.95,
+                "data": "2026-08-02"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 3627.71,
+                "data": "2026-10-24"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Camila Lopes Soares",
         "cpf": "100.000.257-80",
         "telefone": "(85) 99872-5193",
         "email": "camila.lopes.soares257@email.com",
-        "numero": "10347-6"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10347-6",
+            "saldo": 20000.4,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4654.54,
+                "data": "2026-09-23"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 15345.86,
+                "data": "2026-10-10"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Rafaela Vieira Souza",
         "cpf": "100.000.263-28",
         "telefone": "(85) 99630-5921",
         "email": "rafaela.vieira.souza263@email.com",
-        "numero": "10355-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10355-5",
+            "saldo": 4387.32,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 3751.01,
+                "data": "2026-06-14"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 596.57,
+                "data": "2026-07-27"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 1189.82,
+                "data": "2026-10-16"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2422.7,
+                "data": "2026-10-18"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10356-6",
+            "saldo": 4122.7,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 13347.39,
+                "data": "2026-06-05"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 5282.43,
+                "data": "2026-08-24"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 3942.26,
+                "data": "2026-10-07"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Ana Costa Souza",
         "cpf": "100.000.267-51",
         "telefone": "(51) 98843-8719",
         "email": "ana.costa.souza267@email.com",
-        "numero": "10361-2"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10361-2",
+            "saldo": 21385.12,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18630.32,
+                "data": "2026-07-30"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2754.8,
+                "data": "2026-09-10"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Rafaela Barbosa Rodrigues",
         "cpf": "100.000.268-32",
         "telefone": "(11) 98542-9631",
         "email": "rafaela.barbosa.rodrigues268@email.com",
-        "numero": "10362-3"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10362-3",
+            "saldo": 1115.54,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1972.7,
+                "data": "2026-08-05"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 857.16,
+                "data": "2026-11-02"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Daniela Lima Rodrigues",
         "cpf": "100.000.293-43",
         "telefone": "(31) 98120-2875",
         "email": "daniela.lima.rodrigues293@email.com",
-        "numero": "10394-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10394-8",
+            "saldo": 5561.15,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 5561.15,
+                "data": "2026-05-20"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10395-0",
+            "saldo": 1762.03,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4696.24,
+                "data": "2026-06-09"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2934.21,
+                "data": "2026-06-30"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Ana Lopes Barbosa",
         "cpf": "100.000.320-50",
         "telefone": "(11) 97994-3138",
         "email": "ana.lopes.barbosa320@email.com",
-        "numero": "10430-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10430-8",
+            "saldo": 22664.23,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 22664.23,
+                "data": "2026-09-27"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Larissa Rocha Silva",
         "cpf": "100.000.337-07",
         "telefone": "(51) 97774-2031",
         "email": "larissa.rocha.silva337@email.com",
-        "numero": "10449-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10449-0",
+            "saldo": 2864.32,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 10586.45,
+                "data": "2026-05-24"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 3607.75,
+                "data": "2026-05-29"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 4114.38,
+                "data": "2026-07-25"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Carvalho Carvalho",
         "cpf": "100.000.393-06",
         "telefone": "(79) 99370-5764",
         "email": "letícia.carvalho.carvalho393@email.com",
-        "numero": "10522-1"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10522-1",
+            "saldo": 8171.48,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12409.47,
+                "data": "2026-01-17"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 5315.72,
+                "data": "2026-05-26"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 120.2,
+                "data": "2026-06-21"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1197.93,
+                "data": "2026-10-31"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Soares Souza",
         "cpf": "100.000.405-84",
         "telefone": "(41) 98865-8755",
         "email": "letícia.soares.souza405@email.com",
-        "numero": "10539-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10539-0",
+            "saldo": 26657.62,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 23629.7,
+                "data": "2026-05-10"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3027.92,
+                "data": "2026-08-03"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10540-1",
+            "saldo": 4880.88,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1888.76,
+                "data": "2026-08-12"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1486.91,
+                "data": "2026-08-29"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1505.21,
+                "data": "2026-11-08"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Mariana Rocha Alves",
         "cpf": "100.000.413-94",
         "telefone": "(85) 99090-5609",
         "email": "mariana.rocha.alves413@email.com",
-        "numero": "10551-3"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10551-3",
+            "saldo": 7865.64,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7865.64,
+                "data": "2026-04-27"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Samuel Barbosa Vieira",
         "cpf": "100.000.468-68",
         "telefone": "(41) 97436-7476",
         "email": "samuel.barbosa.vieira468@email.com",
-        "numero": "10625-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10625-5",
+            "saldo": 16806.07,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8240.19,
+                "data": "2026-06-17"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 2524.17,
+                "data": "2026-07-22"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3014.46,
+                "data": "2026-08-28"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 3027.25,
+                "data": "2026-10-09"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10626-6",
+            "saldo": 5774.55,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7641.63,
+                "data": "2026-05-07"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4906.66,
+                "data": "2026-08-22"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 10921.77,
+                "data": "2026-09-19"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4148.03,
+                "data": "2026-09-23"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Carlos Oliveira Silva",
         "cpf": "100.000.530-58",
         "telefone": "(71) 97047-3507",
         "email": "carlos.oliveira.silva530@email.com",
-        "numero": "10706-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10706-5",
+            "saldo": 14508.95,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14508.95,
+                "data": "2026-11-03"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10707-6",
+            "saldo": 17496.26,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16486.81,
+                "data": "2026-07-25"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1009.45,
+                "data": "2026-09-14"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Rodrigo Almeida Lopes",
         "cpf": "100.000.541-00",
         "telefone": "(21) 98531-2683",
         "email": "rodrigo.almeida.lopes541@email.com",
-        "numero": "10720-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10720-1",
+            "saldo": 20723.68,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 20723.68,
+                "data": "2026-09-05"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Daniela Rodrigues Almeida",
         "cpf": "100.000.546-15",
         "telefone": "(21) 97451-4941",
         "email": "daniela.rodrigues.almeida546@email.com",
-        "numero": "10727-8"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10727-8",
+            "saldo": 4416.3,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7035.54,
+                "data": "2026-03-17"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2619.24,
+                "data": "2026-08-17"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Mariana Lopes Rocha",
         "cpf": "100.000.586-02",
         "telefone": "(81) 97892-7694",
         "email": "mariana.lopes.rocha586@email.com",
-        "numero": "10778-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10778-5",
+            "saldo": 7272.92,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7272.92,
+                "data": "2026-01-07"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10779-6",
+            "saldo": 12397.1,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6858.75,
+                "data": "2026-03-07"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4362.63,
+                "data": "2026-06-01"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1175.72,
+                "data": "2026-10-02"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Eduardo Lopes Lopes",
         "cpf": "100.000.603-48",
         "telefone": "(85) 98687-4847",
         "email": "eduardo.lopes.lopes603@email.com",
-        "numero": "10801-1"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10801-1",
+            "saldo": 19157.81,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12933.44,
+                "data": "2026-04-20"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3391.2,
+                "data": "2026-08-02"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2833.17,
+                "data": "2026-08-25"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Gomes Gomes",
         "cpf": "100.000.607-71",
         "telefone": "(11) 97942-5051",
         "email": "fernanda.gomes.gomes607@email.com",
-        "numero": "10807-7"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10807-7",
+            "saldo": 20418.4,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 20418.4,
+                "data": "2026-05-06"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Oliveira Pereira",
         "cpf": "100.000.632-82",
         "telefone": "(31) 99804-7131",
         "email": "olivia.oliveira.pereira632@email.com",
-        "numero": "10840-4"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10840-4",
+            "saldo": 4641.78,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8945.44,
+                "data": "2026-03-19"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 4303.66,
+                "data": "2026-05-21"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Soares Lopes",
         "cpf": "100.000.656-50",
         "telefone": "(31) 98982-7223",
         "email": "fernanda.soares.lopes656@email.com",
-        "numero": "10870-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10870-7",
+            "saldo": 8887.99,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8887.99,
+                "data": "2026-06-10"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10871-8",
+            "saldo": 16424.92,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16424.92,
+                "data": "2026-05-17"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Ribeiro Rocha",
         "cpf": "100.000.664-60",
         "telefone": "(31) 98871-5492",
         "email": "olivia.ribeiro.rocha664@email.com",
-        "numero": "10881-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10881-0",
+            "saldo": 2339.28,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 5610.92,
+                "data": "2026-07-07"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 3271.64,
+                "data": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10882-1",
+            "saldo": 13859.34,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 20038.13,
+                "data": "2026-01-03"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 6178.79,
+                "data": "2026-09-06"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Nicolas Vieira Gomes",
         "cpf": "100.000.670-08",
         "telefone": "(11) 99554-7388",
         "email": "nicolas.vieira.gomes670@email.com",
-        "numero": "10889-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10889-8",
+            "saldo": 3367.14,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "SAQUE",
+                "valor": 5031.28,
+                "data": "2026-06-19"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8398.42,
+                "data": "2026-08-30"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Lucas Silva Lopes",
         "cpf": "100.000.677-84",
         "telefone": "(11) 97591-7679",
         "email": "lucas.silva.lopes677@email.com",
-        "numero": "10897-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10897-7",
+            "saldo": 2294.5,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 19181.31,
+                "data": "2026-02-20"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 5149.13,
+                "data": "2026-10-18"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 12570.63,
+                "data": "2026-10-23"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 832.95,
+                "data": "2026-11-12"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10898-8",
+            "saldo": 8130.06,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8130.06,
+                "data": "2026-03-20"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Lucas Almeida Ribeiro",
         "cpf": "100.000.694-85",
         "telefone": "(31) 97690-6288",
         "email": "lucas.almeida.ribeiro694@email.com",
-        "numero": "10918-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10918-1",
+            "saldo": 11688.82,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14755.25,
+                "data": "2026-03-01"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 3066.43,
+                "data": "2026-06-25"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Martins Carvalho",
         "cpf": "100.000.708-15",
         "telefone": "(71) 97337-9035",
         "email": "olivia.martins.carvalho708@email.com",
-        "numero": "10936-1"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10936-1",
+            "saldo": 8377.11,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8377.11,
+                "data": "2026-03-13"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Ana Rocha Lima",
         "cpf": "100.000.732-45",
         "telefone": "(51) 97660-2059",
         "email": "ana.rocha.lima732@email.com",
-        "numero": "10972-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10972-1",
+            "saldo": 12479.07,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4886.98,
+                "data": "2026-05-27"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3386.47,
+                "data": "2026-07-24"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 4727.85,
+                "data": "2026-07-28"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8933.47,
+                "data": "2026-10-16"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Vinicius Santos Alves",
         "cpf": "100.000.746-40",
         "telefone": "(41) 99386-9052",
         "email": "vinicius.santos.alves746@email.com",
-        "numero": "10989-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10989-0",
+            "saldo": 14748.79,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14748.79,
+                "data": "2026-05-11"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gustavo Ferreira Martins",
         "cpf": "100.000.747-21",
         "telefone": "(41) 97623-9785",
         "email": "gustavo.ferreira.martins747@email.com",
-        "numero": "10990-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10990-1",
+            "saldo": 4174.94,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7008.34,
+                "data": "2026-05-08"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 1911.64,
+                "data": "2026-09-25"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 921.76,
+                "data": "2026-09-26"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10991-2",
+            "saldo": 5633.43,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1206.03,
+                "data": "2026-01-11"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 570.47,
+                "data": "2026-08-04"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4032.95,
+                "data": "2026-09-24"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 964.92,
+                "data": "2026-11-05"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gustavo Lima Alves",
         "cpf": "100.000.749-93",
         "telefone": "(81) 97097-6077",
         "email": "gustavo.lima.alves749@email.com",
-        "numero": "10993-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10993-4",
+            "saldo": 7276.77,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21578.77,
+                "data": "2026-08-02"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 14302.0,
+                "data": "2026-08-08"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Felipe Lima Gomes",
         "cpf": "100.000.753-70",
         "telefone": "(79) 97830-5379",
         "email": "felipe.lima.gomes753@email.com",
-        "numero": "10998-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "10998-0",
+            "saldo": 31935.97,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4373.93,
+                "data": "2026-07-27"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24098.15,
+                "data": "2026-08-11"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 3463.89,
+                "data": "2026-11-15"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "10999-1",
+            "saldo": 8676.4,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2666.19,
+                "data": "2026-05-11"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4112.54,
+                "data": "2026-06-29"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1897.67,
+                "data": "2026-08-12"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Almeida Almeida",
         "cpf": "100.000.777-47",
         "telefone": "(31) 98574-7228",
         "email": "olivia.almeida.almeida777@email.com",
-        "numero": "11034-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11034-0",
+            "saldo": 2960.55,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 5525.65,
+                "data": "2025-12-06"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 1694.58,
+                "data": "2026-07-04"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 870.52,
+                "data": "2026-07-11"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11035-1",
+            "saldo": 9249.11,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17734.68,
+                "data": "2026-01-12"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 8485.57,
+                "data": "2026-10-03"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Samuel Ferreira Silva",
         "cpf": "100.000.788-08",
         "telefone": "(21) 97597-5417",
         "email": "samuel.ferreira.silva788@email.com",
-        "numero": "11048-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11048-5",
+            "saldo": 18220.91,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 15951.53,
+                "data": "2026-05-09"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2269.38,
+                "data": "2026-08-22"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Helena Santos Pereira",
         "cpf": "100.000.805-35",
         "telefone": "(79) 97978-7504",
         "email": "helena.santos.pereira805@email.com",
-        "numero": "11069-8"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11069-8",
+            "saldo": 23986.62,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 23986.62,
+                "data": "2026-06-28"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gabriel Rodrigues Ferreira",
         "cpf": "100.000.817-79",
         "telefone": "(81) 97977-7683",
         "email": "gabriel.rodrigues.ferreira817@email.com",
-        "numero": "11086-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11086-7",
+            "saldo": 7677.43,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 1339.78,
+                "data": "2026-05-29"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14628.92,
+                "data": "2026-08-11"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 5611.71,
+                "data": "2026-10-31"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11087-8",
+            "saldo": 5492.76,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24356.18,
+                "data": "2026-04-19"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2297.29,
+                "data": "2026-06-03"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 4911.58,
+                "data": "2026-09-13"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 11654.55,
+                "data": "2026-10-15"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Almeida Silva",
         "cpf": "100.000.838-01",
         "telefone": "(11) 99454-1800",
         "email": "olivia.almeida.silva838@email.com",
-        "numero": "11115-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11115-0",
+            "saldo": 6066.25,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 22201.92,
+                "data": "2026-05-06"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 6237.36,
+                "data": "2026-09-06"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 9898.31,
+                "data": "2026-10-24"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11116-1",
+            "saldo": 10926.79,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4116.81,
+                "data": "2026-06-21"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4157.19,
+                "data": "2026-07-01"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3323.55,
+                "data": "2026-08-14"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 670.76,
+                "data": "2026-08-25"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Larissa Santos Fernandes",
         "cpf": "100.000.839-84",
         "telefone": "(11) 99560-8696",
         "email": "larissa.santos.fernandes839@email.com",
-        "numero": "11117-2"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11117-2",
+            "saldo": 3888.2,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6389.55,
+                "data": "2026-01-11"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2501.35,
+                "data": "2026-06-10"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Rodrigo Souza Souza",
         "cpf": "100.000.854-13",
         "telefone": "(31) 98747-1294",
         "email": "rodrigo.souza.souza854@email.com",
-        "numero": "11135-2"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11135-2",
+            "saldo": 13246.29,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 13246.29,
+                "data": "2026-08-03"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Lucas Santos Rodrigues",
         "cpf": "100.000.870-33",
         "telefone": "(71) 98204-9360",
         "email": "lucas.santos.rodrigues870@email.com",
-        "numero": "11157-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11157-6",
+            "saldo": 2486.73,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 2286.11,
+                "data": "2026-05-25"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 5553.82,
+                "data": "2026-08-06"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 1492.66,
+                "data": "2026-10-10"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7247.1,
+                "data": "2026-10-19"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Rodrigues Rocha",
         "cpf": "100.000.887-81",
         "telefone": "(21) 98161-2427",
         "email": "letícia.rodrigues.rocha887@email.com",
-        "numero": "11178-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11178-0",
+            "saldo": 3931.36,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 11687.51,
+                "data": "2026-01-04"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 7756.15,
+                "data": "2026-10-15"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Lopes Pereira",
         "cpf": "100.000.910-65",
         "telefone": "(81) 99026-5553",
         "email": "fernanda.lopes.pereira910@email.com",
-        "numero": "11207-2"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11207-2",
+            "saldo": 11356.31,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 11356.31,
+                "data": "2026-10-03"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Igor Lima Ribeiro",
         "cpf": "100.000.951-33",
         "telefone": "(51) 98072-8004",
         "email": "igor.lima.ribeiro951@email.com",
-        "numero": "11259-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11259-0",
+            "saldo": 22978.31,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 20576.51,
+                "data": "2026-05-14"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2401.8,
+                "data": "2026-06-10"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11260-1",
+            "saldo": 4599.78,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6402.63,
+                "data": "2026-01-14"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 778.06,
+                "data": "2026-07-22"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2580.91,
+                "data": "2026-09-11"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Samuel Ferreira Fernandes",
         "cpf": "100.000.967-09",
         "telefone": "(85) 98343-5587",
         "email": "samuel.ferreira.fernandes967@email.com",
-        "numero": "11281-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11281-4",
+            "saldo": 12394.13,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12394.13,
+                "data": "2025-12-17"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Tatiana Rocha Santos",
         "cpf": "100.000.969-62",
         "telefone": "(21) 97475-7091",
         "email": "tatiana.rocha.santos969@email.com",
-        "numero": "11283-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11283-6",
+            "saldo": 22783.26,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1609.17,
+                "data": "2026-07-29"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21174.09,
+                "data": "2026-09-21"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11284-7",
+            "saldo": 27814.64,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 23701.6,
+                "data": "2026-04-04"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4113.04,
+                "data": "2026-10-12"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Vinicius Ribeiro Rocha",
         "cpf": "100.000.978-53",
         "telefone": "(11) 97944-2077",
         "email": "vinicius.ribeiro.rocha978@email.com",
-        "numero": "11298-3"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11298-3",
+            "saldo": 7522.28,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7552.22,
+                "data": "2025-12-04"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1056.15,
+                "data": "2026-06-20"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 64.87,
+                "data": "2026-08-18"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 1150.96,
+                "data": "2026-08-30"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Rodrigues Souza",
         "cpf": "100.000.991-20",
         "telefone": "(41) 98527-4177",
         "email": "letícia.rodrigues.souza991@email.com",
-        "numero": "11317-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11317-4",
+            "saldo": 10739.25,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 10739.25,
+                "data": "2026-10-22"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Costa Almeida",
         "cpf": "100.001.008-20",
         "telefone": "(41) 97491-7970",
         "email": "fernanda.costa.almeida1008@email.com",
-        "numero": "11338-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11338-7",
+            "saldo": 6236.34,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6054.37,
+                "data": "2026-01-26"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 3675.76,
+                "data": "2026-06-08"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3857.73,
+                "data": "2026-09-21"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11339-8",
+            "saldo": 5353.83,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 5353.83,
+                "data": "2026-01-01"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Rafaela Souza Soares",
         "cpf": "100.001.011-25",
         "telefone": "(31) 97818-7244",
         "email": "rafaela.souza.soares1011@email.com",
-        "numero": "11344-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11344-4",
+            "saldo": 12539.11,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12539.11,
+                "data": "2026-08-28"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Rodrigo Rodrigues Rodrigues",
         "cpf": "100.001.013-97",
         "telefone": "(31) 99916-9328",
         "email": "rodrigo.rodrigues.rodrigues1013@email.com",
-        "numero": "11346-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11346-6",
+            "saldo": 18982.34,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18982.34,
+                "data": "2026-06-19"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11347-7",
+            "saldo": 18822.13,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18489.19,
+                "data": "2026-05-18"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 332.94,
+                "data": "2026-09-30"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Igor Ribeiro Pereira",
         "cpf": "100.001.097-03",
         "telefone": "(81) 99634-2233",
         "email": "igor.ribeiro.pereira1097@email.com",
-        "numero": "11465-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11465-8",
+            "saldo": 26016.05,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18007.38,
+                "data": "2026-06-10"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 533.08,
+                "data": "2026-06-26"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 3765.73,
+                "data": "2026-06-29"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4776.02,
+                "data": "2026-10-10"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11466-0",
+            "saldo": 10048.37,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 119.24,
+                "data": "2026-05-22"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 436.74,
+                "data": "2026-07-12"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 5514.81,
+                "data": "2026-08-17"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3977.58,
+                "data": "2026-09-29"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Thiago Martins Lopes",
         "cpf": "100.001.102-05",
         "telefone": "(31) 97760-2965",
         "email": "thiago.martins.lopes1102@email.com",
-        "numero": "11472-6"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11472-6",
+            "saldo": 26147.88,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21818.4,
+                "data": "2025-11-17"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 599.25,
+                "data": "2026-10-04"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3730.23,
+                "data": "2026-10-18"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Larissa Rodrigues Almeida",
         "cpf": "100.001.121-60",
         "telefone": "(31) 98614-8422",
         "email": "larissa.rodrigues.almeida1121@email.com",
-        "numero": "11498-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11498-5",
+            "saldo": 761.85,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21258.95,
+                "data": "2025-11-20"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 13913.85,
+                "data": "2026-05-21"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 1684.39,
+                "data": "2026-06-09"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 4898.86,
+                "data": "2026-10-13"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11499-6",
+            "saldo": 9167.07,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12095.97,
+                "data": "2026-10-05"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 1360.14,
+                "data": "2026-10-31"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 1568.76,
+                "data": "2026-11-12"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Larissa Souza Vieira",
         "cpf": "100.001.129-17",
         "telefone": "(79) 99671-7798",
         "email": "larissa.souza.vieira1129@email.com",
-        "numero": "11508-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11508-6",
+            "saldo": 22173.34,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 22173.34,
+                "data": "2026-05-01"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11509-7",
+            "saldo": 11264.82,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2913.79,
+                "data": "2025-12-19"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4234.73,
+                "data": "2026-06-06"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4116.3,
+                "data": "2026-08-23"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Felipe Barbosa Almeida",
         "cpf": "100.001.139-99",
         "telefone": "(31) 97930-7280",
         "email": "felipe.barbosa.almeida1139@email.com",
-        "numero": "11523-3"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11523-3",
+            "saldo": 6103.76,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 19775.81,
+                "data": "2026-04-07"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 10685.0,
+                "data": "2026-07-30"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 2987.05,
+                "data": "2026-11-06"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Daniela Lopes Costa",
         "cpf": "100.001.141-03",
         "telefone": "(51) 97934-9684",
         "email": "daniela.lopes.costa1141@email.com",
-        "numero": "11525-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11525-5",
+            "saldo": 3510.42,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 2365.69,
+                "data": "2026-08-09"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2740.2,
+                "data": "2026-08-24"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 851.89,
+                "data": "2026-10-02"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7764.42,
+                "data": "2026-10-09"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Vinicius Lopes Lima",
         "cpf": "100.001.155-09",
         "telefone": "(85) 99566-7121",
         "email": "vinicius.lopes.lima1155@email.com",
-        "numero": "11539-1"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11539-1",
+            "saldo": 12888.8,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12888.8,
+                "data": "2026-02-09"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Pedro Costa Barbosa",
         "cpf": "100.001.160-76",
         "telefone": "(71) 98282-3193",
         "email": "pedro.costa.barbosa1160@email.com",
-        "numero": "11547-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11547-0",
+            "saldo": 5544.87,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6446.81,
+                "data": "2026-03-06"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 901.94,
+                "data": "2026-07-15"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Yasmin Vieira Alves",
         "cpf": "100.001.176-33",
         "telefone": "(31) 98227-3994",
         "email": "yasmin.vieira.alves1176@email.com",
-        "numero": "11566-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11566-1",
+            "saldo": 15420.54,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14228.87,
+                "data": "2026-04-02"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2662.81,
+                "data": "2026-09-08"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3854.48,
+                "data": "2026-10-03"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gabriel Soares Carvalho",
         "cpf": "100.001.178-03",
         "telefone": "(51) 97258-1198",
         "email": "gabriel.soares.carvalho1178@email.com",
-        "numero": "11569-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11569-4",
+            "saldo": 4516.9,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6064.84,
+                "data": "2026-05-27"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 502.28,
+                "data": "2026-09-05"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 2050.22,
+                "data": "2026-09-08"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11570-5",
+            "saldo": 15561.62,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12185.41,
+                "data": "2026-10-07"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3376.21,
+                "data": "2026-11-03"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Ana Gomes Pereira",
         "cpf": "100.001.181-09",
         "telefone": "(61) 98687-8018",
         "email": "ana.gomes.pereira1181@email.com",
-        "numero": "11574-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11574-0",
+            "saldo": 6083.39,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6083.39,
+                "data": "2026-07-12"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Igor Carvalho Vieira",
         "cpf": "100.001.182-81",
         "telefone": "(81) 98006-4461",
         "email": "igor.carvalho.vieira1182@email.com",
-        "numero": "11575-1"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11575-1",
+            "saldo": 6927.5,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16293.0,
+                "data": "2025-12-10"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 160.15,
+                "data": "2026-08-04"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 13044.82,
+                "data": "2026-09-30"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3519.17,
+                "data": "2026-10-16"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Ferreira Carvalho",
         "cpf": "100.001.199-20",
         "telefone": "(85) 99539-3110",
         "email": "fernanda.ferreira.carvalho1199@email.com",
-        "numero": "11595-3"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11595-3",
+            "saldo": 3267.7,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 10254.8,
+                "data": "2026-03-28"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 7263.1,
+                "data": "2026-06-15"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4468.07,
+                "data": "2026-08-11"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 4192.07,
+                "data": "2026-10-01"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Yasmin Fernandes Rodrigues",
         "cpf": "100.001.213-12",
         "telefone": "(31) 97333-9841",
         "email": "yasmin.fernandes.rodrigues1213@email.com",
-        "numero": "11613-3"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11613-3",
+            "saldo": 18767.42,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14919.88,
+                "data": "2026-04-28"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 3847.54,
+                "data": "2026-11-05"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11614-4",
+            "saldo": 4594.48,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17270.07,
+                "data": "2026-06-26"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 1723.7,
+                "data": "2026-06-30"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 800.18,
+                "data": "2026-08-25"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 11752.07,
+                "data": "2026-11-10"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Souza Vieira",
         "cpf": "100.001.221-22",
         "telefone": "(31) 98607-1682",
         "email": "letícia.souza.vieira1221@email.com",
-        "numero": "11626-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11626-7",
+            "saldo": 92.04,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1553.45,
+                "data": "2026-03-23"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 202.66,
+                "data": "2026-06-17"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 998.24,
+                "data": "2026-07-12"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 260.51,
+                "data": "2026-09-11"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11627-8",
+            "saldo": 19844.83,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17490.4,
+                "data": "2026-05-31"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 238.85,
+                "data": "2026-06-25"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2593.28,
+                "data": "2026-10-15"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Yasmin Oliveira Alves",
         "cpf": "100.001.233-66",
         "telefone": "(81) 97905-3036",
         "email": "yasmin.oliveira.alves1233@email.com",
-        "numero": "11644-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11644-7",
+            "saldo": 9565.79,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 19820.76,
+                "data": "2026-07-13"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 2489.18,
+                "data": "2026-07-19"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 3383.5,
+                "data": "2026-09-29"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 16127.65,
+                "data": "2026-10-08"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Vinicius Rocha Fernandes",
         "cpf": "100.001.250-67",
         "telefone": "(11) 97574-8081",
         "email": "vinicius.rocha.fernandes1250@email.com",
-        "numero": "11663-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11663-8",
+            "saldo": 4031.91,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7121.49,
+                "data": "2025-12-17"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 7106.66,
+                "data": "2026-06-15"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4017.08,
+                "data": "2026-10-23"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gustavo Silva Almeida",
         "cpf": "100.001.251-48",
         "telefone": "(41) 98278-3516",
         "email": "gustavo.silva.almeida1251@email.com",
-        "numero": "11664-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11664-0",
+            "saldo": 14306.27,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14306.27,
+                "data": "2026-04-04"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Vieira Rodrigues",
         "cpf": "100.001.285-97",
         "telefone": "(31) 99723-3885",
         "email": "letícia.vieira.rodrigues1285@email.com",
-        "numero": "11712-3"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11712-3",
+            "saldo": 14308.89,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4806.36,
+                "data": "2026-06-11"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1317.33,
+                "data": "2026-08-29"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4259.17,
+                "data": "2026-10-17"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3926.03,
+                "data": "2026-11-01"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Lucas Rodrigues Soares",
         "cpf": "100.001.313-85",
         "telefone": "(41) 98466-5868",
         "email": "lucas.rodrigues.soares1313@email.com",
-        "numero": "11749-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11749-4",
+            "saldo": 3777.43,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2760.6,
+                "data": "2026-02-05"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 879.65,
+                "data": "2026-10-17"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 1896.48,
+                "data": "2026-10-20"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Nicolas Gomes Almeida",
         "cpf": "100.001.330-86",
         "telefone": "(51) 98003-8273",
         "email": "nicolas.gomes.almeida1330@email.com",
-        "numero": "11770-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11770-7",
+            "saldo": 15566.0,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 15566.0,
+                "data": "2026-05-19"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11771-8",
+            "saldo": 32949.66,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24363.86,
+                "data": "2026-04-10"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1755.77,
+                "data": "2026-05-31"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3258.11,
+                "data": "2026-07-31"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3571.92,
+                "data": "2026-08-20"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Carvalho Carvalho",
         "cpf": "100.001.369-30",
         "telefone": "(79) 99108-9435",
         "email": "olivia.carvalho.carvalho1369@email.com",
-        "numero": "11823-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11823-6",
+            "saldo": 16215.41,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 11464.88,
+                "data": "2026-04-26"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4750.53,
+                "data": "2026-08-24"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11824-7",
+            "saldo": 19229.95,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1651.12,
+                "data": "2026-06-09"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14729.11,
+                "data": "2026-07-15"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 2849.72,
+                "data": "2026-10-19"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Camila Fernandes Ferreira",
         "cpf": "100.001.395-21",
         "telefone": "(61) 97966-3847",
         "email": "camila.fernandes.ferreira1395@email.com",
-        "numero": "11861-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11861-8",
+            "saldo": 10953.14,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 6332.82,
+                "data": "2026-06-05"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17285.96,
+                "data": "2026-10-07"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11862-0",
+            "saldo": 16388.56,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16388.56,
+                "data": "2025-11-21"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gabriel Martins Fernandes",
         "cpf": "100.001.402-95",
         "telefone": "(81) 97947-1048",
         "email": "gabriel.martins.fernandes1402@email.com",
-        "numero": "11872-1"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11872-1",
+            "saldo": 10429.21,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12417.32,
+                "data": "2026-01-11"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 1988.11,
+                "data": "2026-09-18"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Lima Almeida",
         "cpf": "100.001.448-78",
         "telefone": "(51) 98238-3100",
         "email": "fernanda.lima.almeida1448@email.com",
-        "numero": "11929-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11929-4",
+            "saldo": 20058.24,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 132.6,
+                "data": "2026-05-27"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 15339.84,
+                "data": "2026-06-24"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 4585.8,
+                "data": "2026-09-19"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Lima Martins",
         "cpf": "100.001.476-21",
         "telefone": "(31) 99030-3228",
         "email": "letícia.lima.martins1476@email.com",
-        "numero": "11967-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "11967-6",
+            "saldo": 13634.05,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18859.98,
+                "data": "2026-04-27"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3016.54,
+                "data": "2026-10-07"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 8242.47,
+                "data": "2026-10-30"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11968-7",
+            "saldo": 26608.2,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3627.14,
+                "data": "2026-06-02"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4403.42,
+                "data": "2026-08-16"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18577.64,
+                "data": "2026-08-20"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Tatiana Pereira Almeida",
         "cpf": "100.001.499-18",
         "telefone": "(71) 97591-7114",
         "email": "tatiana.pereira.almeida1499@email.com",
-        "numero": "11997-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "11997-0",
+            "saldo": 24999.47,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16528.04,
+                "data": "2025-11-28"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 2750.72,
+                "data": "2026-07-06"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3200.72,
+                "data": "2026-09-29"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2519.99,
+                "data": "2026-11-05"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Lucas Soares Souza",
         "cpf": "100.001.525-44",
         "telefone": "(85) 99597-8541",
         "email": "lucas.soares.souza1525@email.com",
-        "numero": "12030-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12030-6",
+            "saldo": 581.16,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 485.29,
+                "data": "2026-06-13"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1584.98,
+                "data": "2026-09-22"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 518.53,
+                "data": "2026-11-08"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Thiago Almeida Oliveira",
         "cpf": "100.001.528-97",
         "telefone": "(51) 99463-3701",
         "email": "thiago.almeida.oliveira1528@email.com",
-        "numero": "12033-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12033-0",
+            "saldo": 28920.12,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 20847.0,
+                "data": "2026-03-25"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4577.96,
+                "data": "2026-08-31"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3495.16,
+                "data": "2026-10-18"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Juliana Almeida Pereira",
         "cpf": "100.001.537-88",
         "telefone": "(71) 98328-1173",
         "email": "juliana.almeida.pereira1537@email.com",
-        "numero": "12043-1"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12043-1",
+            "saldo": 6904.12,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4009.61,
+                "data": "2026-01-31"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2894.51,
+                "data": "2026-05-19"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12044-2",
+            "saldo": 21684.3,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21684.3,
+                "data": "2025-12-20"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Mariana Santos Pereira",
         "cpf": "100.001.561-08",
         "telefone": "(21) 97450-9732",
         "email": "mariana.santos.pereira1561@email.com",
-        "numero": "12073-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12073-4",
+            "saldo": 4233.67,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 9816.35,
+                "data": "2026-05-05"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 5582.68,
+                "data": "2026-09-09"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12074-5",
+            "saldo": 5290.16,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4082.18,
+                "data": "2026-06-11"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 656.83,
+                "data": "2026-10-03"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 804.14,
+                "data": "2026-10-15"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1355.29,
+                "data": "2026-10-23"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Larissa Oliveira Costa",
         "cpf": "100.001.618-88",
         "telefone": "(21) 97707-1633",
         "email": "larissa.oliveira.costa1618@email.com",
-        "numero": "12149-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12149-8",
+            "saldo": 9007.48,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6694.86,
+                "data": "2026-01-06"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2312.62,
+                "data": "2026-06-15"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Igor Lima Vieira",
         "cpf": "100.001.634-06",
         "telefone": "(85) 97142-9446",
         "email": "igor.lima.vieira1634@email.com",
-        "numero": "12170-2"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12170-2",
+            "saldo": 4288.39,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "SAQUE",
+                "valor": 6599.58,
+                "data": "2026-05-27"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12831.24,
+                "data": "2026-08-20"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 1943.27,
+                "data": "2026-09-09"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Helena Oliveira Martins",
         "cpf": "100.001.671-42",
         "telefone": "(41) 97481-7461",
         "email": "helena.oliveira.martins1671@email.com",
-        "numero": "12219-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12219-6",
+            "saldo": 8268.62,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24012.19,
+                "data": "2026-03-03"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1611.51,
+                "data": "2026-05-23"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 509.47,
+                "data": "2026-05-28"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 17864.55,
+                "data": "2026-11-08"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Eduardo Lopes Costa",
         "cpf": "100.001.685-48",
         "telefone": "(31) 99050-1127",
         "email": "eduardo.lopes.costa1685@email.com",
-        "numero": "12239-8"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12239-8",
+            "saldo": 7258.65,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 3473.7,
+                "data": "2026-08-29"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 8413.47,
+                "data": "2026-09-04"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 5041.85,
+                "data": "2026-09-17"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24187.67,
+                "data": "2026-10-12"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gabriel Ribeiro Rodrigues",
         "cpf": "100.001.720-65",
         "telefone": "(81) 98703-7571",
         "email": "gabriel.ribeiro.rodrigues1720@email.com",
-        "numero": "12288-3"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12288-3",
+            "saldo": 16976.59,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 13132.81,
+                "data": "2026-06-07"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3843.78,
+                "data": "2026-11-09"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Fernanda Carvalho Gomes",
         "cpf": "100.001.761-33",
         "telefone": "(41) 99763-3841",
         "email": "fernanda.carvalho.gomes1761@email.com",
-        "numero": "12339-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12339-0",
+            "saldo": 2401.99,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14406.54,
+                "data": "2026-04-05"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 3474.3,
+                "data": "2026-06-03"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4484.24,
+                "data": "2026-08-15"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 13014.49,
+                "data": "2026-10-20"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Mariana Alves Lima",
         "cpf": "100.001.800-84",
         "telefone": "(51) 97727-1693",
         "email": "mariana.alves.lima1800@email.com",
-        "numero": "12392-8"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12392-8",
+            "saldo": 1844.69,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2650.61,
+                "data": "2025-11-30"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 805.92,
+                "data": "2026-09-12"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Beatriz Soares Barbosa",
         "cpf": "100.001.803-27",
         "telefone": "(21) 99011-1708",
         "email": "beatriz.soares.barbosa1803@email.com",
-        "numero": "12396-3"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12396-3",
+            "saldo": 2926.7,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "SAQUE",
+                "valor": 682.59,
+                "data": "2026-07-21"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3609.29,
+                "data": "2026-10-05"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Thiago Lopes Lopes",
         "cpf": "100.001.805-99",
         "telefone": "(61) 97505-4618",
         "email": "thiago.lopes.lopes1805@email.com",
-        "numero": "12398-5"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12398-5",
+            "saldo": 765.57,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 765.57,
+                "data": "2026-08-29"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Rafaela Pereira Vieira",
         "cpf": "100.001.816-41",
         "telefone": "(41) 97125-2133",
         "email": "rafaela.pereira.vieira1816@email.com",
-        "numero": "12411-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12411-0",
+            "saldo": 19122.14,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18167.17,
+                "data": "2026-01-18"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 2928.57,
+                "data": "2026-06-02"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3883.54,
+                "data": "2026-06-13"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12412-1",
+            "saldo": 7424.49,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "SAQUE",
+                "valor": 1982.27,
+                "data": "2026-08-09"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 6861.03,
+                "data": "2026-09-11"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16267.79,
+                "data": "2026-11-01"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Yasmin Ferreira Rodrigues",
         "cpf": "100.001.835-04",
         "telefone": "(41) 99333-5661",
         "email": "yasmin.ferreira.rodrigues1835@email.com",
-        "numero": "12436-7"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12436-7",
+            "saldo": 18893.36,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18893.36,
+                "data": "2026-07-12"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Ana Souza Almeida",
         "cpf": "100.001.841-52",
         "telefone": "(51) 97175-3492",
         "email": "ana.souza.almeida1841@email.com",
-        "numero": "12445-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12445-7",
+            "saldo": 4032.03,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17695.1,
+                "data": "2026-04-06"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 12135.23,
+                "data": "2026-07-07"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 1527.84,
+                "data": "2026-08-14"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12446-8",
+            "saldo": 6558.68,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 6558.68,
+                "data": "2026-05-02"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Pedro Rocha Costa",
         "cpf": "100.001.847-48",
         "telefone": "(31) 98196-1848",
         "email": "pedro.rocha.costa1847@email.com",
-        "numero": "12453-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12453-6",
+            "saldo": 17766.89,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17624.47,
+                "data": "2026-05-10"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 142.42,
+                "data": "2026-05-27"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Samuel Silva Costa",
         "cpf": "100.001.882-20",
         "telefone": "(11) 99030-6179",
         "email": "samuel.silva.costa1882@email.com",
-        "numero": "12499-7"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12499-7",
+            "saldo": 14854.78,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14854.78,
+                "data": "2025-12-28"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Mariana Silva Rodrigues",
         "cpf": "100.001.890-30",
         "telefone": "(31) 99178-3653",
         "email": "mariana.silva.rodrigues1890@email.com",
-        "numero": "12510-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12510-0",
+            "saldo": 4329.86,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17139.69,
+                "data": "2026-05-26"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 4283.73,
+                "data": "2026-07-04"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 8526.1,
+                "data": "2026-07-25"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Tatiana Almeida Pereira",
         "cpf": "100.001.893-83",
         "telefone": "(11) 99724-6920",
         "email": "tatiana.almeida.pereira1893@email.com",
-        "numero": "12515-5"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12515-5",
+            "saldo": 25369.23,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21111.77,
+                "data": "2026-03-21"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4257.46,
+                "data": "2026-09-18"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Samuel Rodrigues Carvalho",
         "cpf": "100.001.895-45",
         "telefone": "(81) 99933-1303",
         "email": "samuel.rodrigues.carvalho1895@email.com",
-        "numero": "12517-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12517-7",
+            "saldo": 12065.69,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12065.69,
+                "data": "2026-08-19"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12518-8",
+            "saldo": 13955.67,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "SAQUE",
+                "valor": 9666.63,
+                "data": "2026-09-05"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 23622.3,
+                "data": "2026-09-14"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Eduardo Gomes Soares",
         "cpf": "100.001.923-33",
         "telefone": "(51) 97776-6677",
         "email": "eduardo.gomes.soares1923@email.com",
-        "numero": "12559-4"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12559-4",
+            "saldo": 15844.59,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 9542.28,
+                "data": "2026-01-12"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2601.68,
+                "data": "2026-06-19"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3700.63,
+                "data": "2026-09-13"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gustavo Martins Rocha",
         "cpf": "100.001.930-62",
         "telefone": "(61) 99449-2455",
         "email": "gustavo.martins.rocha1930@email.com",
-        "numero": "12566-2"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12566-2",
+            "saldo": 14016.55,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 20936.93,
+                "data": "2026-08-10"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 3231.55,
+                "data": "2026-09-12"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 3688.83,
+                "data": "2026-09-21"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Yasmin Alves Alves",
         "cpf": "100.001.932-24",
         "telefone": "(81) 98524-4572",
         "email": "yasmin.alves.alves1932@email.com",
-        "numero": "12568-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12568-4",
+            "saldo": 14906.04,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14906.04,
+                "data": "2026-10-16"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Olivia Gomes Alves",
         "cpf": "100.001.938-10",
         "telefone": "(11) 97757-8731",
         "email": "olivia.gomes.alves1938@email.com",
-        "numero": "12575-2"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12575-2",
+            "saldo": 5906.64,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 0.0,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 5906.64,
+                "data": "2026-03-11"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12576-3",
+            "saldo": 15688.37,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 15688.37,
+                "data": "2026-08-05"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gabriel Gomes Lopes",
         "cpf": "100.001.940-34",
         "telefone": "(71) 98875-1393",
         "email": "gabriel.gomes.lopes1940@email.com",
-        "numero": "12579-6"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12579-6",
+            "saldo": 13015.92,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8112.24,
+                "data": "2026-04-25"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 4903.68,
+                "data": "2026-08-11"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Camila Rodrigues Costa",
         "cpf": "100.001.964-01",
         "telefone": "(41) 99984-3437",
         "email": "camila.rodrigues.costa1964@email.com",
-        "numero": "12612-3"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12612-3",
+            "saldo": 11464.35,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16084.72,
+                "data": "2025-12-21"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 2683.97,
+                "data": "2026-07-04"
+              },
+              {
+                "tipo": "PAGAMENTO",
+                "valor": 7304.34,
+                "data": "2026-09-16"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12613-4",
+            "saldo": 18836.95,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 15675.28,
+                "data": "2026-08-10"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3161.67,
+                "data": "2026-08-21"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Rafaela Rocha Silva",
         "cpf": "100.001.965-92",
         "telefone": "(31) 99867-5176",
         "email": "rafaela.rocha.silva1965@email.com",
-        "numero": "12614-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12614-5",
+            "saldo": 12590.58,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14595.49,
+                "data": "2026-04-24"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 2004.91,
+                "data": "2026-06-13"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12615-6",
+            "saldo": 10422.13,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 17094.56,
+                "data": "2026-07-11"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 6672.43,
+                "data": "2026-08-26"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Gustavo Soares Ribeiro",
         "cpf": "100.002.005-30",
         "telefone": "(61) 97926-7362",
         "email": "gustavo.soares.ribeiro2005@email.com",
-        "numero": "12671-8"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12671-8",
+            "saldo": 5740.92,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 983.39,
+                "data": "2026-08-01"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4757.53,
+                "data": "2026-11-09"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Juliana Carvalho Lopes",
         "cpf": "100.002.032-03",
         "telefone": "(11) 99658-7033",
         "email": "juliana.carvalho.lopes2032@email.com",
-        "numero": "12708-0"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12708-0",
+            "saldo": 30600.7,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18897.2,
+                "data": "2026-02-16"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4854.25,
+                "data": "2026-06-29"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4304.43,
+                "data": "2026-09-19"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 2544.82,
+                "data": "2026-09-23"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12709-1",
+            "saldo": 14420.69,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8340.94,
+                "data": "2026-04-10"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1280.69,
+                "data": "2026-06-08"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3745.44,
+                "data": "2026-08-19"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1053.62,
+                "data": "2026-09-15"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Vinicius Lima Rodrigues",
         "cpf": "100.002.050-95",
         "telefone": "(81) 98459-9594",
         "email": "vinicius.lima.rodrigues2050@email.com",
-        "numero": "12733-7"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12733-7",
+            "saldo": 13588.38,
+            "limiteChequeEspecial": 1000.0,
+            "tarifaMensal": 12.5,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 24640.82,
+                "data": "2026-02-21"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 11052.44,
+                "data": "2026-10-22"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Larissa Gomes Silva",
         "cpf": "100.002.065-71",
         "telefone": "(11) 97242-5452",
         "email": "larissa.gomes.silva2065@email.com",
-        "numero": "12753-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12753-0",
+            "saldo": 18081.31,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3646.6,
+                "data": "2026-08-28"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 10552.29,
+                "data": "2026-08-31"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 3882.42,
+                "data": "2026-10-15"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Eduardo Martins Pereira",
         "cpf": "100.002.077-05",
         "telefone": "(61) 98764-1408",
         "email": "eduardo.martins.pereira2077@email.com",
-        "numero": "12770-8"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12770-8",
+            "saldo": 10563.5,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8700.79,
+                "data": "2026-05-22"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 1862.71,
+                "data": "2026-07-15"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Tatiana Vieira Barbosa",
         "cpf": "100.002.081-91",
         "telefone": "(11) 98350-9320",
         "email": "tatiana.vieira.barbosa2081@email.com",
-        "numero": "12776-5"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12776-5",
+            "saldo": 7060.38,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 7060.38,
+                "data": "2026-08-09"
+              }
+            ]
+          },
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12777-6",
+            "saldo": 14045.22,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14045.22,
+                "data": "2026-09-19"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Samuel Ferreira Ribeiro",
         "cpf": "100.002.131-95",
         "telefone": "(51) 98580-4892",
         "email": "samuel.ferreira.ribeiro2131@email.com",
-        "numero": "12840-6"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12840-6",
+            "saldo": 21695.08,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 16932.42,
+                "data": "2026-05-20"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 2238.28,
+                "data": "2026-09-24"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 2524.38,
+                "data": "2026-10-29"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Juliana Souza Silva",
         "cpf": "100.002.139-42",
         "telefone": "(51) 97350-7059",
         "email": "juliana.souza.silva2139@email.com",
-        "numero": "12850-7"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12850-7",
+            "saldo": 15239.42,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "SAQUE",
+                "valor": 1392.92,
+                "data": "2026-05-25"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1925.93,
+                "data": "2026-07-05"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 14706.41,
+                "data": "2026-09-17"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Eduardo Carvalho Rocha",
         "cpf": "100.002.162-91",
         "telefone": "(21) 98002-6527",
         "email": "eduardo.carvalho.rocha2162@email.com",
-        "numero": "12879-0"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12879-0",
+            "saldo": 2308.14,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 2093.97,
+                "data": "2026-02-17"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 214.17,
+                "data": "2026-08-25"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Ana Alves Barbosa",
         "cpf": "100.002.166-15",
         "telefone": "(11) 99468-3540",
         "email": "ana.alves.barbosa2166@email.com",
-        "numero": "12883-4"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12883-4",
+            "saldo": 18472.71,
+            "limiteChequeEspecial": 2000.0,
+            "tarifaMensal": 19.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 21215.22,
+                "data": "2025-12-10"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 104.49,
+                "data": "2026-10-01"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 2638.02,
+                "data": "2026-11-05"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Eduardo Vieira Almeida",
         "cpf": "100.002.168-87",
         "telefone": "(31) 98343-5193",
         "email": "eduardo.vieira.almeida2168@email.com",
-        "numero": "12885-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12885-6",
+            "saldo": 8190.98,
+            "limiteChequeEspecial": 5000.0,
+            "tarifaMensal": 15.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 15020.14,
+                "data": "2025-12-04"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 9604.96,
+                "data": "2026-08-13"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 2775.8,
+                "data": "2026-09-01"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Mariana Barbosa Lima",
         "cpf": "100.002.169-68",
         "telefone": "(79) 99236-1853",
         "email": "mariana.barbosa.lima2169@email.com",
-        "numero": "12886-7"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12886-7",
+            "saldo": 19665.51,
+            "taxaRendimento": 0.006,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 18542.92,
+                "data": "2026-06-30"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 1122.59,
+                "data": "2026-08-02"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Thiago Oliveira Pereira",
         "cpf": "100.002.171-82",
         "telefone": "(61) 99406-9197",
         "email": "thiago.oliveira.pereira2171@email.com",
-        "numero": "12889-1"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12889-1",
+            "saldo": 9015.19,
+            "taxaRendimento": 0.0055,
+            "transacoes": [
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 3382.98,
+                "data": "2026-06-20"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 5632.21,
+                "data": "2026-09-20"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Eduardo Ferreira Soares",
         "cpf": "100.002.176-97",
         "telefone": "(71) 98961-2602",
         "email": "eduardo.ferreira.soares2176@email.com",
-        "numero": "12896-8"
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12896-8",
+            "saldo": 16449.76,
+            "taxaRendimento": 0.005,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 8500.07,
+                "data": "2026-04-13"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 884.23,
+                "data": "2026-06-20"
+              },
+              {
+                "tipo": "DEPOSITO",
+                "valor": 4835.97,
+                "data": "2026-08-14"
+              },
+              {
+                "tipo": "RENDIMENTO",
+                "valor": 2229.49,
+                "data": "2026-09-03"
+              }
+            ]
+          }
+        ]
       },
       {
         "nome": "Letícia Barbosa Lopes",
         "cpf": "100.002.189-01",
         "telefone": "(41) 98769-8828",
         "email": "letícia.barbosa.lopes2189@email.com",
-        "numero": "12912-6"
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12912-6",
+            "saldo": 7697.13,
+            "limiteChequeEspecial": 500.0,
+            "tarifaMensal": 29.9,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 12798.1,
+                "data": "2026-05-15"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 428.69,
+                "data": "2026-05-20"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 4188.7,
+                "data": "2026-08-15"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 9718.36,
+                "data": "2026-08-26"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Testando da Silva",
+        "cpf": "123.456.789-90",
+        "telefone": "",
+        "email": "",
+        "contas": [
+          {
+            "tipo": "ContaPoupanca",
+            "numero": "12928-0",
+            "saldo": 50.13,
+            "taxaRendimento": 0.05,
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 50.0,
+                "data": "2026-12-03"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
