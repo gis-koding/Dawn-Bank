@@ -260,7 +260,7 @@ def buscar_por_conta():
     conta = agencia_unica.buscar_conta(consultar_conta)
 
     if conta is not None:
-        flash(f"Conta encontrada! Dados: {agencia_unica.conta_para_dict(conta)}", "success")
+        flash(f"Conta encontrada! Dados: {conta.to_dict()}", "success")
     else:
         flash("Conta não encontrada na lista de contas!", "danger")
 
