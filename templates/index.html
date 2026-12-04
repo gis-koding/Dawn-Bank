@@ -137,11 +137,23 @@
         {% endfor %}
     {% endwith %}
 
+
+        <!-- MENSAGENS -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if cliente and cliente.cpf == '000.000.000-00' %}
     <div style="margin-bottom: 20px;">
         <a href="{{ url_for('agencia.relatorios') }}">
             ⚙️ Acessar Sistema de Gerenciamento
         </a>
     </div>
+    {% endif %}
 
     {% if cliente %}
 

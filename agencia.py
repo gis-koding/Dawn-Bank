@@ -23,6 +23,16 @@ class Agencia:
         self.posicao = self.ultima_conta = 0 
         '''posicao: lugar da agencia 0001 no json, preenchido no carregar_json'''
 
+    def criar_gerente(self): 
+        '''necessário para validação de só o gerente ter acesso aos relatórios e dados do banco!'''
+        '''processo: consulta se já tem cadastro, se não, faz um novo, abre a conta e salva no json'''
+        cadastro_gerente = Cliente("Administrador", "000.000.000-00", "(00)0000-0000", "gerente@dawnbank.com")
+        gerente = self.buscar_cliente(cadastro_gerente.cpf)
+        if gerente is None: #se não tiver cadastrado ainda
+            self.adicionar_cliente(cadastro_gerente) 
+            self.abrir_conta(cadastro_gerente, "corrente", saldo_inicial=10000)
+
+        
     def carregar_json(self):
 
         self.dados_json = biblioteca.ler_json()
@@ -43,6 +53,9 @@ class Agencia:
                 self.endereco = dados_agencia["endereco"]
                 for dados_cliente in dados_agencia["clientes"]:
                     self.clientes.append(self._dict_para_cliente(dados_cliente))
+            
+            self.criar_gerente() 
+            '''o gerente no json'''
 
     
     def salvar_json(self):
@@ -98,7 +111,7 @@ class Agencia:
     '''métodos das etapas anteriores:'''
     #cadastroclientes direto no html => etapa do diagrama de classes virou adicionar_cliente !
     #obs: o abrir_conta é o antigo CriarConta, preciso para definir se corrente ou poupança !
-    def abrir_conta(self, cliente, tipo, saldo_inicial=0.13):
+    def abrir_conta(self, cliente, tipo, saldo_inicial):
 
         tipo = tipo.lower() #deixa tudo minusculo
         if tipo not in ("corrente", "poupanca", "poupança"):
@@ -271,10 +284,18 @@ def buscar_por_conta():
 #ROTA (HTML): pega os dados da Agencia e manda para o relatorios.html
 @agencia.route("/relatorios")
 def relatorios():
+    
     if "cliente_logado" not in session:
-        flash("Faça login para ver os relatórios do sistema.", "warning")
+        flash("Faça login para acessar o sistema.", "warning")
         return redirect(url_for("index"))
 
+    
+    cpf_gerente = cpf_com_pontinhos("000.000.000-00") 
+
+    if session.get("cliente_logado") != cpf_gerente:
+        flash("Acesso negado! Esta área é exclusiva para administradores.", "danger")
+        return redirect(url_for("index"))
+    
     resultado = agencia_unica.maior_menor_saldo()
     if resultado is None: #sem contas
         maior, menor = None, None
