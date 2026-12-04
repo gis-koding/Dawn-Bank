@@ -46,9 +46,9 @@
         <h3>Estatísticas</h3>
         <p><strong>Total de Clientes Cadastrados:</strong> {{ total_clientes }}</p>
         <p><strong>Total de Contas Ativas:</strong> {{ total_contas }}</p>
-        <p><strong>Saldo Total no Sistema:</strong> R$ {{ "%.2f"|format(total_saldos) }}</p>
-        <p><strong>Saldo Médio por Conta:</strong> R$ {{ "%.2f"|format(media_saldos) }}</p>
-        
+        <p><strong>Saldo Total no Sistema:</strong> R$ {{ "%.2f"|format(total_saldos or 0) }}</p>
+        <p><strong>Saldo Médio por Conta:</strong> R$ {{ "%.2f"|format(media_saldos or 0) }}</p>
+
         {% if maior_saldo and menor_saldo %}
             <p><strong>Conta com Maior Saldo:</strong> Conta {{ maior_saldo.numconta }} (R$ {{ "%.2f"|format(maior_saldo.saldo) }})</p>
             <p><strong>Conta com Menor Saldo:</strong> Conta {{ menor_saldo.numconta }} (R$ {{ "%.2f"|format(menor_saldo.saldo) }})</p>
@@ -110,8 +110,6 @@
 
     <!-- Listagem de Contas -->
     <h3>Lista de Contas</h3>
-        <!-- Listagem de Contas -->
-    <h3>Lista de Contas</h3>
     <table>
         <tr>
             <th>Conta</th>
@@ -124,8 +122,9 @@
             <tr>
                 <td>{{ conta.numconta }}</td>
                 <td>{{ cliente.cpf }}</td> <!-- ✅ Agora usa o CPF do cliente -->
-                <td>{{ conta.tipo }}</td>
+                <td>{% if conta.__class__.__name__ == "Conta_Corrente" %}Corrente{% else %}Poupança{% endif %}</td>
                 <td>R$ {{ "%.2f"|format(conta.saldo) }}</td>
+                
             </tr>
             {% endfor %}
         {% endfor %}
