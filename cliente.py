@@ -1,14 +1,8 @@
-'''revisar esses comentários antes:'''
-#CadastroCliente integrado em AdicionarCliente => ok, adicionar_cliente é um método em agencia
-#AdicionarCliente, ListarClientes, ValidarCPF, Listagem dos clientes/conta e buscas por cpf/conta é função da agencia.
-# => ListarClientes está no html de agencia; 
-#Seção: Edição de Perfil - dados, mudança de titular e excluir
 from biblioteca import cpf_com_pontinhos
-from conta import Conta_Poupança, Conta_Corrente
+#from conta import Conta_Poupança, Conta_Corrente
 
 '''atualização da etapa 5.1: atualizar cadastro, CADASTRAR CONTA - adiciona na lista do cliente, n contas -, 
-REMOVER CONTA, GET CONTAS é o nosso listar contas. 
-Precisa verificar numconta e numero (daconta) - atributo de conta e verificar esses comentários iniciais'''
+REMOVER CONTA, GET CONTAS é o nosso listar contas.'''
 
 class Cliente:
     def __init__(self, nome, cpf, telefone, email):
