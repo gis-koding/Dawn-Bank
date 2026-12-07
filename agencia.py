@@ -4,7 +4,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from cliente import Cliente
 from conta import Conta_Corrente, Conta_Poupança
 import biblioteca
-from biblioteca import cpf_com_pontinhos, salvar_json
+from biblioteca import cpf_com_pontinhos, salvar_json, raiz_digital
 
 agencia = Blueprint('agencia', __name__)
 
@@ -156,7 +156,10 @@ class Agencia:
             return None
 
         self.ultima_conta += 1
-        numero = str(self.ultima_conta) + "-0" #numconta vira numero
+        numero_base = str(self.ultima_conta) 
+        digito = str(raiz_digital(numero_base)) #volta string para concatenar
+        numero = numero_base + "-" + digito 
+        '''eu só quis usar o raiz digital para ficar bonitinho'''
 
         if tipo == "corrente":
             nova_conta = Conta_Corrente(numero, saldo_inicial, self)
