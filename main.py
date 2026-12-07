@@ -11,6 +11,7 @@ app.register_blueprint(agencia)
 #app.register_blueprint(op); não vamos mais usar
 agencia_dawn_bank.carregar_json()
 agencia_dawn_bank.criar_gerente()
+agencia_dawn_bank.salvar_json()
 
 
 # ==========================================
@@ -62,13 +63,15 @@ def Registrar():
 
     nome = request.form.get("nome")
     cpf = cpf_com_pontinhos(request.form.get("cpf"))
+    telefone = request.form.get("telefone")
+    email = request.form.get("email")
     tipo = request.form.get("tipo")
 
     if agencia_dawn_bank.buscar_cliente(cpf):
         flash("Cliente já cadastrado.", "danger")
         return redirect(url_for("index"))
 
-    novo_cliente = Cliente(nome, cpf, "", "")
+    novo_cliente = Cliente(nome, cpf, telefone, email)
 
     agencia_dawn_bank.adicionar_cliente(novo_cliente)
 
