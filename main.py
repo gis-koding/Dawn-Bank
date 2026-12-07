@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from biblioteca import cpf_com_pontinhos, decimal_ao_jeito_brasileiro
-from agencia import agencia, agencia_unica
+from agencia import agencia_dawn_bank, agencia
 from cliente import Cliente
 import conta
 
@@ -9,7 +9,8 @@ app = Flask(__name__)
 app.secret_key = "chavinho"  # para gerenciar sessões e mensagens flash/print
 app.register_blueprint(agencia)
 #app.register_blueprint(op); não vamos mais usar
-agencia_unica.carregar_json()
+agencia_dawn_bank.carregar_json()
+agencia_dawn_bank.criar_gerente()
 
 
 # ==========================================
@@ -21,7 +22,7 @@ def index():
 
     cpf = session.get("cliente_logado")
 
-    cliente = agencia_unica.buscar_cliente(cpf) if cpf else None
+    cliente = agencia_dawn_bank.buscar_cliente(cpf) if cpf else None
 
     contas = cliente.get_contas() if cliente else []
 
@@ -41,7 +42,7 @@ def Entrar():
 
     cpf = cpf_com_pontinhos(request.form.get("cpf"))
 
-    cliente = agencia_unica.buscar_cliente(cpf)
+    cliente = agencia_dawn_bank.buscar_cliente(cpf)
 
     if cliente is None:
         flash("Cliente não encontrado!", "danger")
@@ -63,25 +64,25 @@ def Registrar():
     cpf = cpf_com_pontinhos(request.form.get("cpf"))
     tipo = request.form.get("tipo")
 
-    if agencia_unica.buscar_cliente(cpf):
+    if agencia_dawn_bank.buscar_cliente(cpf):
         flash("Cliente já cadastrado.", "danger")
         return redirect(url_for("index"))
 
     novo_cliente = Cliente(nome, cpf, "", "")
 
-    agencia_unica.adicionar_cliente(novo_cliente)
+    agencia_dawn_bank.adicionar_cliente(novo_cliente)
 
-    conta = agencia_unica.abrir_conta(novo_cliente, tipo)
+    conta = agencia_dawn_bank.abrir_conta(novo_cliente, tipo, saldo_inicial=0.13)
 
     if conta:
-        agencia_unica.salvar_json()
+        agencia_dawn_bank.salvar_json()
 
         session["cliente_logado"] = novo_cliente.cpf
 
         flash("Cadastro realizado com sucesso!", "success")
 
     else:
-        agencia_unica.excluir_cliente(cpf)
+        agencia_dawn_bank.excluir_cliente(cpf)
 
         flash("Não foi possível abrir a conta.", "danger")
 
@@ -113,7 +114,7 @@ def obter_conta_cliente():
     if not cpf:
         return None
 
-    cliente = agencia_unica.buscar_cliente(cpf)
+    cliente = agencia_dawn_bank.buscar_cliente(cpf)
 
     if cliente is None:
         return None
@@ -148,7 +149,7 @@ def Deposito():
 
         conta.deposito(valor)
 
-        agencia_unica.salvar_json()
+        agencia_dawn_bank.salvar_json()
 
     return redirect(url_for("index"))
 
@@ -173,7 +174,7 @@ def Saque():
 
         conta.saque(valor)
 
-        agencia_unica.salvar_json()
+        agencia_dawn_bank.salvar_json()
 
     return redirect(url_for("index"))
 
@@ -199,7 +200,7 @@ def Pix():
         request.form.get("destino")
     )
 
-    cliente_destino = agencia_unica.buscar_cliente(cpf_destino)
+    cliente_destino = agencia_dawn_bank.buscar_cliente(cpf_destino)
 
     if cliente_destino is None or not cliente_destino.get_contas():
 
@@ -225,7 +226,7 @@ def Pix():
 
             conta_origem.pix(valor, conta_destino)
 
-            agencia_unica.salvar_json()
+            agencia_dawn_bank.salvar_json()
 
     return redirect(url_for("index"))
 
