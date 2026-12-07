@@ -50,8 +50,8 @@
         <p><strong>Saldo Médio por Conta:</strong> R$ {{ "%.2f"|format(media_saldos or 0) }}</p>
 
         {% if maior_saldo and menor_saldo %}
-            <p><strong>Conta com Maior Saldo:</strong> Conta {{ maior_saldo.numconta }} (R$ {{ "%.2f"|format(maior_saldo.saldo) }})</p>
-            <p><strong>Conta com Menor Saldo:</strong> Conta {{ menor_saldo.numconta }} (R$ {{ "%.2f"|format(menor_saldo.saldo) }})</p>
+            <p><strong>Conta com Maior Saldo:</strong> Conta {{ maior_saldo.numero }} (R$ {{ "%.2f"|format(maior_saldo.saldo) }})</p>
+            <p><strong>Conta com Menor Saldo:</strong> Conta {{ menor_saldo.numero }} (R$ {{ "%.2f"|format(menor_saldo.saldo) }})</p>
         {% endif %}
 
         <p style="margin-top: 15px;"><strong>Agências Identificadas no Sistema:</strong> 
@@ -79,7 +79,7 @@
         <h3>Consultar Conta</h3>
         <form action="/buscar_conta" method="POST"> <!-- Checar aqui depois! -->
             <label>Número da Conta:</label>
-            <input type="text" name="numconta" placeholder="Digite o nº da conta" required>
+            <input type="text" name="numero" placeholder="Digite o nº da conta" required>
             <button type="submit">Buscar Conta</button>
         </form>
     </div>
@@ -97,7 +97,7 @@
         <tr>
             <td>{{ cliente.nome }}</td>
             <td>{{ cliente.cpf }}</td>
-            <td>{{ cliente.contas[0].numconta if cliente.contas else 'N/A' }}</td>
+            <td>{{ cliente.contas[0].numero if cliente.contas else 'N/A' }}</td>
             <td>
                 <form action="/excluir_cliente" method="POST" style="margin: 0;">
                     <input type="hidden" name="cpf" value="{{ cliente.cpf }}">
@@ -120,8 +120,8 @@
         {% for cliente in clientes %}
             {% for conta in cliente.contas %}
             <tr>
-                <td>{{ conta.numconta }}</td>
-                <td>{{ cliente.cpf }}</td> <!-- ✅ Agora usa o CPF do cliente -->
+                <td>{{ conta.numero }}</td>
+                <td>{{ cliente.cpf }}</td> 
                 <td>{% if conta.__class__.__name__ == "Conta_Corrente" %}Corrente{% else %}Poupança{% endif %}</td>
                 <td>R$ {{ "%.2f"|format(conta.saldo) }}</td>
                 
