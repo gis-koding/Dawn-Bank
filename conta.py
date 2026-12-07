@@ -80,7 +80,7 @@ class Conta_Corrente(Conta):
         return {
             "numero": self._numero,
             "saldo": self._saldo,
-            "transacoes": self.transacoes
+            "transacoes": self.transacoes.to_dict()
         }
     
     def cadastrar_chave_pix(self,chave):
@@ -113,7 +113,7 @@ class Conta_Corrente(Conta):
         "limiteChequeEspecial": self.limiteChequeEspecial,
         "tarifaMensal": self.tarifaMensal,
         "chavesPix": self.chavesPix,
-        "transacoes": self.transacoes.to_dict
+        "transacoes": self.transacoes.to_dict()
     }
 
 class Conta_Poupança(Conta):
@@ -162,7 +162,7 @@ class Conta_Poupança(Conta):
         "numero": self._numero,
         "saldo": self._saldo,
         "taxaRendimento": self.taxaRendimento,
-        "transacoes": self.transacoes.to_dict
+        "transacoes": self.transacoes.to_dict()
     }
 
 
