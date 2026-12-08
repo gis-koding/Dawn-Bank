@@ -12,6 +12,7 @@ class Conta(ABC):
         self._agencia = agencia
         self.transacoes = Transacoes() #integra transacoes em conta
 
+    '''REVISAR: olhar no código se ainda há necessidade das propriedades'''
     @property
     def numero(self):
         return self._numero
@@ -166,8 +167,9 @@ class Conta_Poupança(Conta):
     }
 
 
-'''Responsável por GUARDAR as movimentações: registra e transforma'''
+
 class Transacoes:
+    '''Responsável por GUARDAR as movimentações'''
     def __init__(self):
         self.transacoes = []
         

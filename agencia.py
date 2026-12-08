@@ -1,4 +1,4 @@
-'''novo agencia.py refatorado:'''
+'''agencia.py revisado para etapa final: redistribuindo responsabilidades'''
 
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from cliente import Cliente
@@ -11,38 +11,47 @@ agencia = Blueprint('agencia', __name__)
 #obs: as funções agora começam por minusculo por padronização (etapa anterior)
 #etapa 5.1: os métodos estão no formato novo_formato_do_metodo
 
+#obs2: classe agencia gerencia as contas e clientes de todas as agencias e 
+#classe relatorios gerencia as estatisticas de todas as agencias
+
+
+
 class Agencia:
     
     def __init__(self, numero="0001"): 
         #agência 0001 vira a padrão, para considerar as outras N agências e os novos clientes irem pra ela
         self.numero = numero
-        self.clientes = [] 
+        self.clientes = []
         '''self.contas deixa de existir'''
         self.nome = "" 
         self.endereco = "" 
         '''novo: considerando N agencias'''
         self.agencias = [] #dados das agências
-        self.agencia_do_cliente = {} #aqui, cada cliente recebe um numero de agência
+        self.agencia_do_cliente = {} #aqui, cada cliente recebe um numero de agência 
         '''agência do cliente é usado no salvar json para direcionar cada cliente a sua agência'''
-        self.ultima_conta = 0
+        self.ultima_conta = 0 #== maior conta
 
     def criar_gerente(self): 
-        '''necessário para validação de só o gerente ter acesso aos relatórios e dados do banco!'''
-        '''processo: consulta se já tem cadastro, se não, faz um novo, abre a conta e salva no json'''
-        cadastro_gerente = Cliente("Administrador", "000.000.000-00", "(00)0000-0000", "gerente@dawnbank.com")
-        gerente = self.buscar_cliente(cadastro_gerente.cpf)
-        if gerente is None: #se não tiver cadastrado ainda
-            self.adicionar_cliente(cadastro_gerente) 
-            self.abrir_conta(cadastro_gerente, "corrente", saldo_inicial=10000)
+            '''necessário para validação de só o gerente ter acesso aos relatórios e dados do banco!'''
+            '''processo: consulta se já tem cadastro, se não, faz um novo, abre a conta e salva no json'''
+            cadastro_gerente = Cliente("Administrador", "000.000.000-00", "(00)0000-0000", "gerente@dawnbank.com")
+            gerente = self.buscar_cliente(cadastro_gerente.cpf)
+            if gerente is None: #se não tiver cadastrado ainda
+                self.adicionar_cliente(cadastro_gerente) 
+                self.abrir_conta(cadastro_gerente, "corrente", saldo_inicial=10000)
 
-        
     def carregar_json(self):
-        '''Carrega todas as agencias do json, antes só pegava a primeira'''
-        dados_json = biblioteca.ler_json() #lê o arq quando inicia
+        '''Reorganiza o dict py do json para os objetos'''
+        #Carrega todas as agencias do json, antes só pegava a primeira
+
+        #Lê o arquivo quando inicia
+        dados_json = biblioteca.ler_json()
+
+        #Inicializa para reconstruir os objetos
         self.clientes = []
         self.agencias = [] 
         self.agencia_do_cliente = {}
-        self.ultima_conta = 0
+        self.ultima_conta = 0 # == maior conta
 
         '''clientes:'''
         for dados_da_agencia in dados_json:
@@ -79,11 +88,9 @@ class Agencia:
         
         '''o gerente no json'''
 
-    
     def salvar_json(self):
         '''agora salva TODAS as agencias no json'''
         biblioteca.salvar_json(self.to_dict())
-
 
     def _dict_para_cliente(self, dados):
         cliente = Cliente(dados["nome"], dados["cpf"], dados["telefone"], dados["email"]) #cria o cliente com os dados pessoais
@@ -145,10 +152,22 @@ class Agencia:
         cliente = Cliente("", cpf_com_pontinhos(cpf), "", "")
         return self.adicionar_cliente(cliente)
 
+    def excluir_cliente(self, cpf):
+            '''Remove o cliente e todas as contas dele. Devolve True se excluiu.'''
+            cliente = self.buscar_cliente(cpf_com_pontinhos(cpf))
+            if cliente is None:
+                return False
+            self.clientes.remove(cliente)
+            self.agencia_do_cliente.pop(cliente, None)
+            return True
+
     '''métodos das etapas anteriores:'''
     #cadastroclientes direto no html => etapa do diagrama de classes virou adicionar_cliente !
-    #obs: o abrir_conta é o antigo CriarConta, preciso para definir se corrente ou poupança !
+
+
+    "RESOLVER: SALDO INICIAL ZERADO"
     def abrir_conta(self, cliente, tipo, saldo_inicial=0.13):
+        '''Antigo CriarConta, preciso para definir se corrente ou poupança !'''
 
         tipo = tipo.lower() #deixa tudo minusculo
         if tipo not in ("corrente", "poupanca", "poupança"):
@@ -165,19 +184,9 @@ class Agencia:
 
         cliente.adicionar_conta(nova_conta)
         return nova_conta
-
-    #MÉTODO: apaga o cliente e as contas dele das listas
-    def excluir_cliente(self, cpf):
-        '''Remove o cliente e todas as contas dele. Devolve True se excluiu.'''
-        cliente = self.buscar_cliente(cpf_com_pontinhos(cpf))
-        if cliente is None:
-            return False
-        self.clientes.remove(cliente)
-        self.agencia_do_cliente.pop(cliente, None)
-        return True
     
     #Seção: Buscas / Consulta
-    #MÉTODO: procura o cliente na lista
+
     def buscar_cliente(self, cpf):
         '''Devolve o Cliente com esse cpf, ou None.'''
         cpf_formatado = cpf_com_pontinhos(cpf)
@@ -186,7 +195,6 @@ class Agencia:
                 return cliente
         return None
 
-    #MÉTODO: procura a conta na lista
     def buscar_conta(self, numero):
         '''Devolve a Conta com esse número, ou None.'''
         for conta in self.todas_as_contas():
@@ -195,21 +203,23 @@ class Agencia:
         return None
 
     '''novo método'''
-    
     def todas_as_contas(self):
-        '''Agencia não guarda mais as contas, quem guarda é cada Cliente'''
+        '''Retorna todas as contas de todas as agencias.'''
+        #Agencia não guarda mais as contas, quem guarda é cada Cliente
         contas = []
         for cliente in self.clientes:
             for conta in cliente.get_contas():
                 contas.append(conta)
         return contas
 
-    '''novo método do diagrama de classes:'''
+    #novo método do diagrama de classes:
+    '''POSSÍVEL MELHORIA: Retorna clientes de especificas agencias'''
     def get_clientes(self):
+        '''Retorna todos os clientes de todas as agencias.'''
         return self.clientes
 
     #Seção: Listagem
-
+        
     #listagem de clientes e contas automatica no html (etapa anterior)
     '''mantemos esses métodos das etapas anteriores'''
 
@@ -218,60 +228,31 @@ class Agencia:
         num_agencias = []
         for numero in self.agencias: 
             num_agencias.append(numero["numero"])
-        return num_agencias 
-
+            return num_agencias 
+        
     '''observação importante para essa sessão: as funções ~antigas~ voltam como objetos da classe Agencia para deixar a classe
     com mais controle com os dados, não só depender do html'''
-
-    #Seção: Avaliação de Clientes
-
-    def numero_de_clientes(self):
-        return len(self.clientes)
-
-    #etapa 4
-    def numero_de_contas(self):
-        return len(self.todas_as_contas())
-
-    def contas_saldo_positivo(self):
-        return [conta for conta in self.todas_as_contas() if conta.saldo > 0]
-    #cada conta é um objeto Conta; o saldo vem de conta.saldo
-
-    def maior_menor_saldo(self):
-        contas = self.todas_as_contas()
-        if not contas:  # se a lista estiver vazia
-            print("Nenhuma conta cadastrada!")
-            return None
-
-        saldos = [conta.saldo for conta in contas] #extraio os saldos
-
-        maior_saldo = max(saldos)
-        menor_saldo = min(saldos)
-
-        for conta in self.todas_as_contas():
-            if conta.saldo == maior_saldo:
-                maior = conta
-            if conta.saldo == menor_saldo:
-                menor = conta
-
-        return maior, menor
-
-    def saldo_total(self):
-        contas = self.todas_as_contas()
-        if not contas:
-            print("Nenhuma conta cadastrada!")
-            return None
- 
-        saldos = [conta.saldo for conta in contas]
-        return sum(saldos)
- 
-    def saldo_medio(self):
-        total = self.saldo_total()
-        if total is None:
-            return None
-        return total / self.numero_de_contas()
+          
+    
 
 '''ATUALIZADO para a etapa final: agencias Dawn Bank!'''
 agencia_dawn_bank = Agencia()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''POSSÍVEL MELHORIA: ROTAS NO MAIN OU EM UM ARQ ROUTES'''
+#reason: se nao muda atributos, não é necessário na classe
 
 #Seção: HTML !
 #Rotas (cada uma só recebe o pedido, chama a Agencia e responde)
@@ -321,7 +302,7 @@ def buscar_por_conta():
     return redirect(url_for("agencia.relatorios"))
 
 
-#Parte Final que conecta tudo
+'''COLOCAR ESSA ROTA EM RELATORIOS'''
 #ROTA (HTML): pega os dados da Agencia e manda para o relatorios.html
 @agencia.route("/relatorios")
 def relatorios():

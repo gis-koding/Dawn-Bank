@@ -14,6 +14,8 @@ def salvar_json(dados_bank):
         json.dump(dados_bank, arquivo, ensure_ascii=False, indent=2)
 '''indent = identação do json, para ficar visualmente melhor'''
 
+#conversão de JSON = DADOS é da bibli
+#de DADOS = OBJETOS é da agencia
 
 def decimal_ao_jeito_brasileiro(numero): 
     return float(numero.replace(",",".")) 
