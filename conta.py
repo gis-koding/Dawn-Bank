@@ -1,8 +1,7 @@
 from flask import flash
 from abc import ABC, abstractmethod
-from biblioteca import *
-from datetime import date 
-# para conseguir datas atuais
+from biblioteca import * #acho q nem precisa mais desse import
+from datetime import date #para conseguir datas atuais
 
 
 class Conta(ABC):

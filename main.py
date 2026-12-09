@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 from biblioteca import cpf_com_pontinhos, decimal_ao_jeito_brasileiro
 from agencia import agencia_dawn_bank, agencia
 from cliente import Cliente
+from relatorios import Relatorios
 import conta
 
 #agora o main só precisa do agencia unica
@@ -297,6 +298,45 @@ def Projecao():
         saldo_projetado=saldo_projetado,
         rendimento=rendimento
     )
+
+'''Rota individual -> cliente
+Rota geral -> gerente'''
+
+
+
+@app.route("/relatorios-cliente")
+def relatorios_cliente():
+    #adicionar verificacao se ficar separado
+
+    relatorio = Relatorios(agencia_dawn_bank)
+    cliente = agencia_dawn_bank.buscar_cliente(session["cliente_logado"])
+    
+    graficos = {
+        "distribuicao": relatorio.plot_distribuicao_contas(cliente),
+        #"movimentacao": relatorio.plot_movimentacao_mensal(cliente),
+        #"evolucao": relatorio.plot_evolucao_temporal(cliente)
+        }
+    
+    return render_template("relatorios_cliente.html", **graficos)
+    #** da liberdade ao html abrir os dicts
+
+@app.route("/relatorios-gerais")
+def relatorios_gerais():
+
+    if "cliente_logado" not in session:
+        flash("Faça login para acessar o sistema.", "warning")
+        return redirect(url_for("index"))
+    
+    cpf_gerente = cpf_com_pontinhos("000.000.000-00") 
+    
+    if session.get("cliente_logado") != cpf_gerente:
+        flash("Acesso negado! Esta área é exclusiva para administradores.", "danger")
+        return redirect(url_for("index"))
+
+    relatorio = Relatorios(agencia_dawn_bank)
+    dados = relatorio.to_dict()
+    
+    return render_template("relatorios_gerais.html", **dados)
 
 
 if __name__ == '__main__':

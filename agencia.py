@@ -29,26 +29,34 @@ class Agencia:
         self.agencias = [] #dados das agências
         self.agencia_do_cliente = {} #aqui, cada cliente recebe um numero de agência 
         '''agência do cliente é usado no salvar json para direcionar cada cliente a sua agência'''
-        self.ultima_conta = 0 #== maior conta
+        self.ultima_conta = 0 #maior conta
+
+
+
+    #Seção: Admnistrador do banco
+
 
     def criar_gerente(self): 
-            '''necessário para validação de só o gerente ter acesso aos relatórios e dados do banco!'''
-            '''processo: consulta se já tem cadastro, se não, faz um novo, abre a conta e salva no json'''
-            cadastro_gerente = Cliente("Administrador", "000.000.000-00", "(00)0000-0000", "gerente@dawnbank.com")
-            gerente = self.buscar_cliente(cadastro_gerente.cpf)
-            if gerente is None: #se não tiver cadastrado ainda
-                self.adicionar_cliente(cadastro_gerente) 
-                self.abrir_conta(cadastro_gerente, "corrente", saldo_inicial=10000)
+        '''necessário para validação de só o gerente ter acesso aos relatórios e dados do banco!'''
+        '''processo: consulta se já tem cadastro, se não, faz um novo, abre a conta e salva no json'''
+        cadastro_gerente = Cliente("Administrador", "000.000.000-00", "(00)0000-0000", "gerente@dawnbank.com")
+        gerente = self.buscar_cliente(cadastro_gerente.cpf)
+        if gerente is None: #se não tiver cadastrado ainda
+            self.adicionar_cliente(cadastro_gerente) 
+            self.abrir_conta(cadastro_gerente, "corrente", saldo_inicial=10000)
+
+
+
+    #Seção: Conversão de dados e objetos
+
+
 
     def carregar_json(self):
-        '''Reorganiza o dict py do json para os objetos'''
+        '''Reorganiza de dados para objetos'''
         #Carrega todas as agencias do json, antes só pegava a primeira
 
-        #Lê o arquivo quando inicia
-        dados_json = biblioteca.ler_json()
-
-        #Inicializa para reconstruir os objetos
-        self.clientes = []
+        dados_json = biblioteca.ler_json() #Lê o arquivo quando inicia
+        self.clientes = []   #Inicializa para reconstruir os objetos
         self.agencias = [] 
         self.agencia_do_cliente = {}
         self.ultima_conta = 0 # == maior conta
@@ -85,14 +93,12 @@ class Agencia:
                 self.ultima_conta = int(numero_limpo)
                 
         self.criar_gerente()
-        
-        '''o gerente no json'''
-
-    def salvar_json(self):
-        '''agora salva TODAS as agencias no json'''
-        biblioteca.salvar_json(self.to_dict())
+        '''garantindo que o gerente esteja no json no proximo ciclo'''
 
     def _dict_para_cliente(self, dados):
+        '''De dicionario para objeto'''
+        #funçao auxiliar de carregar_json
+
         cliente = Cliente(dados["nome"], dados["cpf"], dados["telefone"], dados["email"]) #cria o cliente com os dados pessoais
         for dados_conta in dados.get("contas") or []: #cada conta desse cliente
             conta = self._dict_para_conta(dados_conta) #cria corrente ou poupanca conforme o tipo
@@ -100,7 +106,28 @@ class Agencia:
                 cliente.adicionar_conta(conta)
         return cliente
 
+    def _dict_para_conta(self, dados):
+        '''De dicionario para objeto'''
+        #funçao auxiliar de carregar_json
+
+        if dados["tipo"] == "ContaCorrente":
+            conta = Conta_Corrente(dados["numero"], dados["saldo"], self, dados["limiteChequeEspecial"], dados["tarifaMensal"])
+            conta.chavesPix = dados["chavesPix"]
+        elif dados["tipo"] == "ContaPoupanca":
+            conta = Conta_Poupança(dados["numero"], dados["saldo"], self, dados["taxaRendimento"])            
+        else:
+            print(f"Conta {dados['numero']} ignorada: tipo desconhecido '{dados['tipo']}'.")
+            return None
+        conta.transacoes.transacoes = dados["transacoes"]
+        #colocando a lista transacoes [] dentro do objeto transacoes
+        return conta
+
+    def salvar_json(self):
+            '''agora salva TODAS as agencias no json'''
+            biblioteca.salvar_json(self.to_dict())
+
     def to_dict(self):
+        '''De objeto para dicionario'''
         lista_de_agencias = []
         for item in self.agencias: #primeiro for: entra nas agencias do json
             lista_de_clientes = [] 
@@ -115,7 +142,6 @@ class Agencia:
             lista_de_agencias.append(dados_agencia)
         return lista_de_agencias
 
-
         '''
         lista_clientes = []
         for cliente in self.clientes:
@@ -123,18 +149,11 @@ class Agencia:
                                    "email": cliente.email, "contas": [conta.to_dict() for conta in cliente.get_contas()]})
         return {"numero": self.numero, "nome": self.nome, "endereco": self.endereco, "clientes": lista_clientes}
 '''
-    def _dict_para_conta(self, dados):
-        if dados["tipo"] == "ContaCorrente":
-            conta = Conta_Corrente(dados["numero"], dados["saldo"], self, dados["limiteChequeEspecial"], dados["tarifaMensal"])
-            conta.chavesPix = dados["chavesPix"]
-        elif dados["tipo"] == "ContaPoupanca":
-            conta = Conta_Poupança(dados["numero"], dados["saldo"], self, dados["taxaRendimento"])
-        else:
-            print(f"Conta {dados['numero']} ignorada: tipo desconhecido '{dados['tipo']}'.")
-            return None
-        conta.transacoes.transacoes = dados["transacoes"]
-        #colocando a lista transacoes [] dentro do objeto transacoes
-        return conta
+
+
+
+    #Seção: Abrir e Fechar Contas / Adicionar e Excluir Clientes
+
 
 
     '''!Novos métodos do diagrama de Classes!'''
@@ -152,19 +171,9 @@ class Agencia:
         cliente = Cliente("", cpf_com_pontinhos(cpf), "", "")
         return self.adicionar_cliente(cliente)
 
-    def excluir_cliente(self, cpf):
-            '''Remove o cliente e todas as contas dele. Devolve True se excluiu.'''
-            cliente = self.buscar_cliente(cpf_com_pontinhos(cpf))
-            if cliente is None:
-                return False
-            self.clientes.remove(cliente)
-            self.agencia_do_cliente.pop(cliente, None)
-            return True
 
     '''métodos das etapas anteriores:'''
     #cadastroclientes direto no html => etapa do diagrama de classes virou adicionar_cliente !
-
-
     "RESOLVER: SALDO INICIAL ZERADO"
     def abrir_conta(self, cliente, tipo, saldo_inicial=0.13):
         '''Antigo CriarConta, preciso para definir se corrente ou poupança !'''
@@ -184,8 +193,22 @@ class Agencia:
 
         cliente.adicionar_conta(nova_conta)
         return nova_conta
+
+    def excluir_cliente(self, cpf):
+        '''Remove o cliente e todas as contas dele. Devolve True se excluiu.'''
+        cliente = self.buscar_cliente(cpf_com_pontinhos(cpf))
+        if cliente is None:
+            return False
+        
+        self.clientes.remove(cliente)
+        self.agencia_do_cliente.pop(cliente, None)
+        return True
+    
+
     
     #Seção: Buscas / Consulta
+
+
 
     def buscar_cliente(self, cpf):
         '''Devolve o Cliente com esse cpf, ou None.'''
@@ -202,9 +225,20 @@ class Agencia:
                 return conta
         return None
 
+
+
+
+    #Seção: Listagem 
+
+
+
+    #listagem de clientes e contas automatica no html (etapa anterior)
+    '''mantemos esses métodos das etapas anteriores'''
+
     '''novo método'''
+    #obs: não pode ser get_contas por causa do metodo do Cliente
     def todas_as_contas(self):
-        '''Retorna todas as contas de todas as agencias.'''
+        '''Retorna uma lista c/ todas as contas de todas as agencias.'''
         #Agencia não guarda mais as contas, quem guarda é cada Cliente
         contas = []
         for cliente in self.clientes:
@@ -212,44 +246,40 @@ class Agencia:
                 contas.append(conta)
         return contas
 
-    #novo método do diagrama de classes:
-    '''POSSÍVEL MELHORIA: Retorna clientes de especificas agencias'''
-    def get_clientes(self):
-        '''Retorna todos os clientes de todas as agencias.'''
+    #novo método do diagrama de classes (etapa 5): get_clientes
+    # mudando o nome só pra ficar mais fácil de entender
+    def todos_os_clientes(self):
+        '''Retorna uma lista c/ todos os clientes de todas as agencias.'''
         return self.clientes
 
-    #Seção: Listagem
-        
-    #listagem de clientes e contas automatica no html (etapa anterior)
-    '''mantemos esses métodos das etapas anteriores'''
-
-    def lista_de_agencias(self): #etapa4, mas refatorado para a etapa final
-        '''Lê todas as agencias do json'''
+    def todas_as_agencias(self): #etapa 4, mas refatorado para a etapa final
+        '''Retorna uma lista c/ todas as agencias.'''
         num_agencias = []
         for numero in self.agencias: 
             num_agencias.append(numero["numero"])
-            return num_agencias 
-        
+        return num_agencias 
+
+    '''def todas_as_transacoes(self): #capricho da etapa 6
+        pass'''
+
+
+
     '''observação importante para essa sessão: as funções ~antigas~ voltam como objetos da classe Agencia para deixar a classe
     com mais controle com os dados, não só depender do html'''
           
     
 
+
+
+
+
+
+
+
+
+
 '''ATUALIZADO para a etapa final: agencias Dawn Bank!'''
 agencia_dawn_bank = Agencia()
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 '''POSSÍVEL MELHORIA: ROTAS NO MAIN OU EM UM ARQ ROUTES'''
 #reason: se nao muda atributos, não é necessário na classe
@@ -270,7 +300,7 @@ def excluir_cliente():
     else:
         flash("Cliente não encontrado para exclusão.", "danger")
 
-    return redirect(url_for("agencia.relatorios"))
+    return redirect(url_for("relatorios_gerais"))
 
 #Seção: Buscas / Consulta
 
@@ -285,7 +315,7 @@ def buscar_por_cpf():
     else:
         flash("CPF não encontrado na lista de clientes!", "danger")
 
-    return redirect(url_for("agencia.relatorios"))
+    return redirect(url_for("relatorios_gerais"))
 
 
 #ROTA (HTML): recebe o pedido, chama o método buscar_conta e responde
@@ -299,10 +329,10 @@ def buscar_por_conta():
     else:
         flash("Conta não encontrada na lista de contas!", "danger")
 
-    return redirect(url_for("agencia.relatorios"))
+    return redirect(url_for("relatorios_gerais"))
 
 
-'''COLOCAR ESSA ROTA EM RELATORIOS'''
+'''COLOCAR ESSA ROTA EM RELATORIOS
 #ROTA (HTML): pega os dados da Agencia e manda para o relatorios.html
 @agencia.route("/relatorios")
 def relatorios():
@@ -335,4 +365,4 @@ def relatorios():
         agencias=agencia_dawn_bank.lista_de_agencias(),
         maior_saldo=maior,
         menor_saldo=menor
-    )
+    )'''
