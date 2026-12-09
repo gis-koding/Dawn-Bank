@@ -3,6 +3,7 @@ from biblioteca import cpf_com_pontinhos, decimal_ao_jeito_brasileiro
 from agencia import agencia_dawn_bank, agencia
 from cliente import Cliente
 import conta
+from regressaolinear import regressao_linear #etapa6 - extra :)
 
 #agora o main só precisa do agencia unica
 app = Flask(__name__)
@@ -259,9 +260,12 @@ def Extrato():
 
     extrato = conta.emitir_extrato()
 
+    tendencia_da_conta = regressao_linear(conta) #etapa6 - extra :)
+
     return render_template(
         "extrato.html",
-        extrato=extrato
+        extrato=extrato,
+        regressao_linear = tendencia_da_conta #etapa6 - extra :)
     )
 
 
