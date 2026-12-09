@@ -43,6 +43,12 @@ def Entrar():
 
     cpf = cpf_com_pontinhos(request.form.get("cpf"))
 
+    senha = request.form.get("senha")  #pedindo senha
+    cpf_gerente = cpf_com_pontinhos("000.000.000-00")
+    if cpf == cpf_gerente and senha != "gerente":
+        flash("Acesso negado! Somente gerente!", "danger")
+        return redirect(url_for("index"))
+
     cliente = agencia_dawn_bank.buscar_cliente(cpf)
 
     if cliente is None:
