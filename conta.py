@@ -197,7 +197,7 @@ class Transacoes:
 
     def saidas(self, mes):
 
-        saidas = {"SAQUE", "PIX_ENVIADO"}
+        saidas = {"SAQUE","PAGAMENTO","PIX_ENVIADO"}
         total = 0
 
         for transacao in self.transacoes:

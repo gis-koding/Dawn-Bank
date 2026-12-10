@@ -18,6 +18,16 @@ class Relatorios:
     def plot_distribuicao_contas(self, cliente):
 
         contas = cliente.get_contas() #objetos
+
+        print("\n--- DEBUG SALDOS ---")
+
+        for conta in contas:
+            print("Classe:", type(conta).__name__)
+            print("Número:", conta.numero)
+            print("Saldo:", conta.saldo)
+            print("Tipo do saldo:", type(conta.saldo))
+            print("Dicionário:", conta.to_dict())
+
         dados_cliente = {}
         contas_dict = []
 
@@ -98,10 +108,9 @@ class Relatorios:
             for transacao in transacoes:
                 if transacao["data"] == data:
 
-                    if transacao["tipo"] in {"DEPÓSITO", "PIX_RECEBIDO"}:
+                    if transacao["tipo"] in {"DEPOSITO", "PIX_RECEBIDO"}:
                         total_dia += transacao["valor"]
-
-                    elif transacao["tipo"] in {"SAQUE", "PAGAMENTO", "PIX_ENVIADO"}:
+                    else:
                         total_dia -= transacao["valor"]
             dados_valores.append(total_dia)
 
@@ -127,6 +136,12 @@ class Relatorios:
         total_movimentado = sum(entradas) - sum(saidas)
         saldo_atual = sum([conta.saldo for conta in cliente.get_contas()])
         saldo_inicial = saldo_atual - total_movimentado
+
+        print("DATAS:", datas)
+        print("VALORES:", valores)
+        print("SALDO INICIAL:", saldo_inicial)
+        print("SALDO ATUAL:", saldo_atual)
+        print("TOTAL MOVIMENTADO:", total_movimentado)
 
         df = pd.DataFrame({'Data': datas, 'Movimentação': valores}).sort_values('Data')
         df['Saldo Acumulado'] = df['Movimentação'].cumsum() + saldo_inicial #descobrir ne 
