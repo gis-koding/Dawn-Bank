@@ -30,3 +30,11 @@ def cpf_com_pontinhos(cpf):
 
 def calcular_juros_compostos(capital,taxa,periodo): #taxa em decimais
     return capital * (1 + taxa) ** periodo
+
+def raiz_digital(numero):
+    '''função para calcular o digito da conta, obedecendo o padrão do json'''
+    numero = int(numero)
+    if numero < 10:
+        return numero #para salvar o digito da conta como string
+    soma = (numero%10) + raiz_digital(numero // 10)
+    return raiz_digital(soma)        

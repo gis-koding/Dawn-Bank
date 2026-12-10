@@ -128,16 +128,6 @@
 
     <h2>Banco Dawn</h2>
 
-    <!-- MENSAGENS -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <div class="alert alert-{{ category }}">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endwith %}
-
-
         <!-- MENSAGENS -->
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}
@@ -411,9 +401,14 @@
                     required
                 >
 
+                <label>Senha (apenas gerente):</label>
+                <input type="password" name="senha" placeholder="Senha do administrador">
                 <button type="submit">
                     Entrar
                 </button>
+                </form>
+
+                
 
             </form>
 

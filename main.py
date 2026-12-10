@@ -4,6 +4,7 @@ from agencia import agencia_dawn_bank, agencia
 from cliente import Cliente
 from relatorios import Relatorios
 import conta
+from regressaolinear import regressao_linear #etapa6 - extra :)
 
 #agora o main só precisa do agencia unica
 app = Flask(__name__)
@@ -12,6 +13,7 @@ app.register_blueprint(agencia)
 #app.register_blueprint(op); não vamos mais usar
 agencia_dawn_bank.carregar_json()
 agencia_dawn_bank.criar_gerente()
+agencia_dawn_bank.salvar_json()
 
 
 # ==========================================
@@ -43,6 +45,12 @@ def Entrar():
 
     cpf = cpf_com_pontinhos(request.form.get("cpf"))
 
+    senha = request.form.get("senha")  #pedindo senha
+    cpf_gerente = cpf_com_pontinhos("000.000.000-00")
+    if cpf == cpf_gerente and senha != "gerente":
+        flash("Acesso negado! Somente gerente!", "danger")
+        return redirect(url_for("index"))
+
     cliente = agencia_dawn_bank.buscar_cliente(cpf)
 
     if cliente is None:
@@ -63,13 +71,15 @@ def Registrar():
 
     nome = request.form.get("nome")
     cpf = cpf_com_pontinhos(request.form.get("cpf"))
+    telefone = request.form.get("telefone")
+    email = request.form.get("email")
     tipo = request.form.get("tipo")
 
     if agencia_dawn_bank.buscar_cliente(cpf):
         flash("Cliente já cadastrado.", "danger")
         return redirect(url_for("index"))
 
-    novo_cliente = Cliente(nome, cpf, "", "")
+    novo_cliente = Cliente(nome, cpf, telefone, email)
 
     agencia_dawn_bank.adicionar_cliente(novo_cliente)
 
@@ -251,9 +261,12 @@ def Extrato():
 
     extrato = conta.emitir_extrato()
 
+    tendencia_da_conta = regressao_linear(conta) #etapa6 - extra :)
+
     return render_template(
         "extrato.html",
-        extrato=extrato
+        extrato=extrato,
+        regressao_linear = tendencia_da_conta #etapa6 - extra :)
     )
 
 
