@@ -19,10 +19,15 @@ class Relatorios:
 
         contas = cliente.get_contas() #objetos
         dados_cliente = {}
+        contas_dict = []
 
         # preenchendo o dict
         for Conta in contas:
             conta = Conta.to_dict() # [{},{}]
+            contas_dict.append(conta)
+
+       
+        for conta in contas_dict:
             dados_cliente[conta.get("tipo")] = conta.get("saldo") #{"tipo": saldo, "tipo": saldo}
 
         df = pd.DataFrame({
@@ -40,6 +45,98 @@ class Relatorios:
         #include_plotlyjs inclui java script na biblioteca plotly
         return fig.to_html(full_html=False, include_plotlyjs=False)
 
+    def plot_movimentacao_mensal(self,cliente):
+
+        meses = cliente.get_meses()
+        entradas = []
+        saidas = []
+
+        contas = cliente.get_contas()
+        for mes in meses:
+            contas_entradas = 0 #somando pra juntar as contas em 2 resultados
+            contas_saidas = 0
+
+            for conta in contas:
+                contas_entradas += conta.transacoes.entradas(mes)
+                contas_saidas += conta.transacoes.saidas(mes)
+        
+            entradas.append(contas_entradas)
+            saidas.append(contas_saidas)
+
+        # Consolidando transações
+        df_movimentacao = pd.DataFrame({
+        'Mês': meses,
+        'Entradas (Depósitos/Pix)': entradas, # Soma de setembro
+        'Saídas (Saques/Pagamentos)': saidas
+        })
+
+        # O Plotly prefere dados "longos" (melted) para gráficos agrupados
+        df_long = df_movimentacao.melt(id_vars='Mês', var_name='Tipo', value_name='Valor (R$)')
+
+        fig = px.bar(df_long, x='Mês', y='Valor (R$)', color='Tipo', barmode='group',
+                 title='Movimentação Financeira Mensal',
+                 color_discrete_map={'Entradas (Depósitos/Pix)': 'green',
+                                     'Saídas (Saques/Pagamentos)': 'red'})
+        
+        return fig.to_html(full_html=False, include_plotlyjs=False)
+
+
+    def plot_evolucao_temporal(self,cliente):
+            
+        dados_datas = []
+        transacoes = []
+        for conta in cliente.get_contas():
+            transacoes.extend(conta.transacoes.transacoes) #extend pq adiciona CADA transacao
+        for transacao in transacoes: #percorre entre pop e corn
+            if transacao["data"] not in dados_datas: # data nao rep
+                dados_datas.append(transacao["data"])
+
+
+        dados_valores = []
+        for data in dados_datas:
+            total_dia = 0
+            for transacao in transacoes:
+                if transacao["data"] == data:
+
+                    if transacao["tipo"] in {"DEPÓSITO", "PIX_RECEBIDO"}:
+                        total_dia += transacao["valor"]
+
+                    elif transacao["tipo"] in {"SAQUE", "PAGAMENTO", "PIX_ENVIADO"}:
+                        total_dia -= transacao["valor"]
+            dados_valores.append(total_dia)
+
+        datas = pd.to_datetime(sorted(dados_datas))
+        valores = dados_valores
+
+        meses = cliente.get_meses()
+        entradas = []
+        saidas = []
+        
+        contas = cliente.get_contas()
+        for mes in meses:
+            contas_entradas = 0 #somando pra juntar as contas em 2 resultados
+            contas_saidas = 0
+        
+            for conta in contas:
+                contas_entradas += conta.transacoes.entradas(mes)
+                contas_saidas += conta.transacoes.saidas(mes)
+
+            entradas.append(contas_entradas)
+            saidas.append(contas_saidas)
+
+        total_movimentado = sum(entradas) - sum(saidas)
+        saldo_atual = sum([conta.saldo for conta in cliente.get_contas()])
+        saldo_inicial = saldo_atual - total_movimentado
+
+        df = pd.DataFrame({'Data': datas, 'Movimentação': valores}).sort_values('Data')
+        df['Saldo Acumulado'] = df['Movimentação'].cumsum() + saldo_inicial #descobrir ne 
+
+        fig = px.line(df, x='Data', y='Saldo Acumulado', markers=True,
+                  title='Evolução do Saldo ao Longo do Tempo',
+                  color_discrete_sequence=['purple'])
+
+        fig.update_layout(xaxis_title='Período', yaxis_title='Saldo (R$)')
+        return fig.to_html(full_html=False, include_plotlyjs=False)
 
 
 

@@ -304,7 +304,7 @@ Rota geral -> gerente'''
 
 
 
-@app.route("/relatorios-cliente")
+'''@app.route("/relatorios-cliente")
 def relatorios_cliente():
     #adicionar verificacao se ficar separado
 
@@ -318,7 +318,34 @@ def relatorios_cliente():
         }
     
     return render_template("relatorios_cliente.html", **graficos)
-    #** da liberdade ao html abrir os dicts
+    #** da liberdade ao html abrir os dicts'''
+
+@app.route("/investimentos")
+def investimentos():
+
+    cpf = session.get("cliente_logado")
+
+    if not cpf:
+        return redirect(url_for("index"))
+
+    cliente = agencia_dawn_bank.buscar_cliente(cpf)
+
+    if not cliente:
+        return redirect(url_for("index"))
+
+    relatorio = Relatorios(agencia_dawn_bank)
+
+    distribuicao = relatorio.plot_distribuicao_contas(cliente)
+    movimentacao = relatorio.plot_movimentacao_mensal(cliente)
+    evolucao = relatorio.plot_evolucao_temporal(cliente)
+
+    return render_template(
+        "relatorios_cliente.html",
+        cliente=cliente,
+        distribuicao=distribuicao,
+        movimentacao=movimentacao,
+        evolucao=evolucao
+    )
 
 @app.route("/relatorios-gerais")
 def relatorios_gerais():

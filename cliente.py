@@ -38,6 +38,20 @@ class Cliente:
         '''devolve a lista de contas do cliente'''
         return self.contas #lista de contas
 
+    def get_meses(self):
+        '''devolve a lista de meses de transacoes'''
+
+        meses = []
+        for conta in self.get_contas():
+            for transacao in conta.transacoes.transacoes:
+                mes = transacao['data']
+                mes = mes[:7] #str
+
+                if mes not in meses:
+                    meses.append(mes)
+
+        return sorted(meses) #ordem crescente
+
     def to_dict(self):
         '''transforma o objeto em dicionário'''
         dados = {"nome": self.nome, "cpf": self.cpf, "telefone": self.telefone, "email": self.email, 

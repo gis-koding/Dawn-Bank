@@ -1,7 +1,7 @@
 from flask import flash
 from abc import ABC, abstractmethod
 from biblioteca import * #acho q nem precisa mais desse import
-from datetime import date #para conseguir datas atuais
+from datetime import date, datetime #para conseguir datas atuais e nomes mais facil
 
 
 class Conta(ABC):
@@ -182,3 +182,29 @@ class Transacoes:
 
     def to_dict(self):
         return self.transacoes
+
+    def entradas(self, mes):
+
+        entradas = {"DEPOSITO", "PIX_RECEBIDO"}
+        total = 0
+        
+        for transacao in self.transacoes:
+            data = datetime.fromisoformat(transacao["data"]) #tranforma a data do iso em objeto datetime 
+            if data.month == mes: #.MONTH pega o mes e compara
+                if transacao["tipo"] in entradas: #principal
+                    total += transacao["valor"]
+        return total
+
+    def saidas(self, mes):
+
+        saidas = {"SAQUE", "PIX_ENVIADO"}
+        total = 0
+
+        for transacao in self.transacoes:
+            data = datetime.fromisoformat(transacao["data"])
+            if data.month == mes:
+                if transacao["tipo"] in saidas:
+                    total += transacao["valor"]
+        return total
+
+

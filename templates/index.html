@@ -167,6 +167,10 @@
                 <strong>CPF:</strong> {{ cliente.cpf }}
             </p>
 
+            <a href="{{ url_for('investimentos') }}">
+                <button type="button">📊 Investimentos</button>
+            </a>
+
             <h3>Minhas contas</h3>
 
             {% for conta in contas %}

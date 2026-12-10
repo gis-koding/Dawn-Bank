@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Investimentos - Dawn Bank</title>
+
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+</head>
+
+<body>
+
+    <h1>Área de Investimentos</h1>
+
+    <h2>Olá, {{ cliente.nome }}!</h2>
+
+    <section>
+        <h3>Distribuição do Patrimônio</h3>
+        {{ distribuicao | safe }}
+    </section>
+
+    <section>
+        <h3>Movimentação Mensal</h3>
+        {{ movimentacao | safe }}
+    </section>
+
+    <section>
+        <h3>Evolução do Saldo</h3>
+        {{ evolucao | safe }}
+    </section>
+
+    <a href="{{ url_for('index') }}">Voltar ao início</a>
+
+</body>
+</html>
