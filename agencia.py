@@ -262,9 +262,6 @@ class Agencia:
             num_agencias.append(numero["numero"])
         return num_agencias 
 
-    '''def todas_as_transacoes(self): #capricho da etapa 6
-        pass'''
-
 
 
     '''observação importante para essa sessão: as funções ~antigas~ voltam como objetos da classe Agencia para deixar a classe
@@ -335,37 +332,5 @@ def buscar_por_conta():
     return redirect(url_for("relatorios_gerais"))
 
 
-'''COLOCAR ESSA ROTA EM RELATORIOS
+'''COLOCAR ESSA ROTA EM RELATORIOS'''
 #ROTA (HTML): pega os dados da Agencia e manda para o relatorios.html
-@agencia.route("/relatorios")
-def relatorios():
-    
-    if "cliente_logado" not in session:
-        flash("Faça login para acessar o sistema.", "warning")
-        return redirect(url_for("index"))
-
-    
-    cpf_gerente = cpf_com_pontinhos("000.000.000-00") 
-
-    if session.get("cliente_logado") != cpf_gerente:
-        flash("Acesso negado! Esta área é exclusiva para administradores.", "danger")
-        return redirect(url_for("index"))
-    
-    resultado = agencia_dawn_bank.maior_menor_saldo()
-    if resultado is None: #sem contas
-        maior, menor = None, None
-    else:
-        maior, menor = resultado
-
-    return render_template(
-        "relatorios.html",
-        total_clientes=agencia_dawn_bank.numero_de_clientes(),
-        total_contas=agencia_dawn_bank.numero_de_contas(),
-        total_saldos=agencia_dawn_bank.saldo_total(),
-        media_saldos=agencia_dawn_bank.saldo_medio(),
-        contas=agencia_dawn_bank.todas_as_contas(),
-        clientes=agencia_dawn_bank.get_clientes(),
-        agencias=agencia_dawn_bank.lista_de_agencias(),
-        maior_saldo=maior,
-        menor_saldo=menor
-    )'''

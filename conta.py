@@ -11,7 +11,6 @@ class Conta(ABC):
         self._agencia = agencia
         self.transacoes = Transacoes() #integra transacoes em conta
 
-    '''REVISAR: olhar no código se ainda há necessidade das propriedades'''
     @property
     def numero(self):
         return self._numero
@@ -23,7 +22,7 @@ class Conta(ABC):
     @property
     def saldo(self):
         return self._saldo
-    
+
     def deposito(self, valor):
         #valor não é atributo, definido toda vez que chamarmos a funcao
         if valor <= 0:
@@ -185,12 +184,12 @@ class Transacoes:
 
     def entradas(self, mes):
 
+        #o mes é recebido em 2026-03, não em nome como no exemplo
         entradas = {"DEPOSITO", "PIX_RECEBIDO"}
         total = 0
         
         for transacao in self.transacoes:
-            data = datetime.fromisoformat(transacao["data"]) #tranforma a data do iso em objeto datetime 
-            if data.month == mes: #.MONTH pega o mes e compara
+            if transacao["data"][:7] == mes: 
                 if transacao["tipo"] in entradas: #principal
                     total += transacao["valor"]
         return total
@@ -201,8 +200,7 @@ class Transacoes:
         total = 0
 
         for transacao in self.transacoes:
-            data = datetime.fromisoformat(transacao["data"])
-            if data.month == mes:
+            if transacao["data"][:7] == mes:
                 if transacao["tipo"] in saidas:
                     total += transacao["valor"]
         return total

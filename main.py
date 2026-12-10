@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash, session
+from flask import Flask, render_template, request, redirect, url_for, flash, session, make_response, request, abort
 from biblioteca import cpf_com_pontinhos, decimal_ao_jeito_brasileiro
 from agencia import agencia_dawn_bank, agencia
 from cliente import Cliente
@@ -87,14 +87,11 @@ def Registrar():
 
     if conta:
         agencia_dawn_bank.salvar_json()
-
         session["cliente_logado"] = novo_cliente.cpf
-
         flash("Cadastro realizado com sucesso!", "success")
 
     else:
         agencia_dawn_bank.excluir_cliente(cpf)
-
         flash("Não foi possível abrir a conta.", "danger")
 
     return redirect(url_for("index"))
@@ -221,22 +218,13 @@ def Pix():
 
         numero_destino = request.form.get("conta_destino")
 
-        conta_destino = next(
-            (
-                conta for conta in cliente_destino.get_contas()
-                if conta.numero == numero_destino
-            ),
-            None
-        )
+        conta_destino = next((conta for conta in cliente_destino.get_contas() if conta.numero == numero_destino),None)
 
         if conta_destino is None:
-
             flash("Conta de destino não encontrada.", "danger")
 
         else:
-
             conta_origem.pix(valor, conta_destino)
-
             agencia_dawn_bank.salvar_json()
 
     return redirect(url_for("index"))
@@ -312,26 +300,13 @@ def Projecao():
         rendimento=rendimento
     )
 
+# ==========================================
+# RELATORIOS CLIENTE E GERAIS
+# ==========================================
+
 '''Rota individual -> cliente
 Rota geral -> gerente'''
-
-
-
-'''@app.route("/relatorios-cliente")
-def relatorios_cliente():
-    #adicionar verificacao se ficar separado
-
-    relatorio = Relatorios(agencia_dawn_bank)
-    cliente = agencia_dawn_bank.buscar_cliente(session["cliente_logado"])
-    
-    graficos = {
-        "distribuicao": relatorio.plot_distribuicao_contas(cliente),
-        #"movimentacao": relatorio.plot_movimentacao_mensal(cliente),
-        #"evolucao": relatorio.plot_evolucao_temporal(cliente)
-        }
-    
-    return render_template("relatorios_cliente.html", **graficos)
-    #** da liberdade ao html abrir os dicts'''
+#** da liberdade ao html abrir os dicts'''
 
 @app.route("/investimentos")
 def investimentos():
@@ -348,17 +323,13 @@ def investimentos():
 
     relatorio = Relatorios(agencia_dawn_bank)
 
-    distribuicao = relatorio.plot_distribuicao_contas(cliente)
-    movimentacao = relatorio.plot_movimentacao_mensal(cliente)
-    evolucao = relatorio.plot_evolucao_temporal(cliente)
+    graficos = {
+            "distribuicao": relatorio.plot_distribuicao_contas(cliente),
+            "movimentacao": relatorio.plot_movimentacao_mensal(cliente),
+            "evolucao": relatorio.plot_evolucao_temporal(cliente)
+            }
 
-    return render_template(
-        "relatorios_cliente.html",
-        cliente=cliente,
-        distribuicao=distribuicao,
-        movimentacao=movimentacao,
-        evolucao=evolucao
-    )
+    return render_template("relatorios_cliente.html", cliente=cliente, **graficos)
 
 @app.route("/relatorios-gerais")
 def relatorios_gerais():
@@ -378,6 +349,38 @@ def relatorios_gerais():
     
     return render_template("relatorios_gerais.html", **dados)
 
+
+# ==========================================
+# TEMAS E CSS
+# ==========================================
+
+
+TEMAS = {
+    "entardecer": "Entardecer",
+    "horizonte": "Horizonte",
+    "mare": "Maré",
+    "crepusculo": "Crepúsculo",
+}
+
+@app.context_processor
+def injetar_tema():
+    tema = request.cookies.get("tema")
+    if tema not in TEMAS:
+        tema = "entardecer"
+    return {"tema": tema, "temas": TEMAS}
+
+@app.route("/tema/<nome>")
+def mudar_tema(nome):
+    if nome not in TEMAS:
+        abort(404)
+    resposta = make_response(redirect(request.referrer or url_for("index")))
+    resposta.set_cookie("tema", nome, max_age=60 * 60 * 24 * 365, samesite="Lax")
+    return resposta
+
+
+# ==========================================
+# 'MAIN'
+# ==========================================
 
 if __name__ == '__main__':
     print("Servidor iniciado em http://127.0.0.1:5000")

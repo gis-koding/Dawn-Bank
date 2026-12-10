@@ -18,16 +18,6 @@ class Relatorios:
     def plot_distribuicao_contas(self, cliente):
 
         contas = cliente.get_contas() #objetos
-
-        print("\n--- DEBUG SALDOS ---")
-
-        for conta in contas:
-            print("Classe:", type(conta).__name__)
-            print("Número:", conta.numero)
-            print("Saldo:", conta.saldo)
-            print("Tipo do saldo:", type(conta.saldo))
-            print("Dicionário:", conta.to_dict())
-
         dados_cliente = {}
         contas_dict = []
 
@@ -35,7 +25,6 @@ class Relatorios:
         for Conta in contas:
             conta = Conta.to_dict() # [{},{}]
             contas_dict.append(conta)
-
        
         for conta in contas_dict:
             dados_cliente[conta.get("tipo")] = conta.get("saldo") #{"tipo": saldo, "tipo": saldo}
@@ -50,7 +39,6 @@ class Relatorios:
                  color_discrete_sequence=['#4CAF50', '#2196F3'],
                  hole=0.3) # Adiciona um estilo "donut" moderno
 
-
         #full_html cria uma pag inteira
         #include_plotlyjs inclui java script na biblioteca plotly
         return fig.to_html(full_html=False, include_plotlyjs=False)
@@ -64,7 +52,7 @@ class Relatorios:
         contas = cliente.get_contas()
         for mes in meses:
             contas_entradas = 0 #somando pra juntar as contas em 2 resultados
-            contas_saidas = 0
+            contas_saidas = 0 #[tr,tr] == [mes,mes]
 
             for conta in contas:
                 contas_entradas += conta.transacoes.entradas(mes)
@@ -72,6 +60,7 @@ class Relatorios:
         
             entradas.append(contas_entradas)
             saidas.append(contas_saidas)
+
 
         # Consolidando transações
         df_movimentacao = pd.DataFrame({
@@ -87,7 +76,7 @@ class Relatorios:
                  title='Movimentação Financeira Mensal',
                  color_discrete_map={'Entradas (Depósitos/Pix)': 'green',
                                      'Saídas (Saques/Pagamentos)': 'red'})
-        
+
         return fig.to_html(full_html=False, include_plotlyjs=False)
 
 
@@ -114,10 +103,10 @@ class Relatorios:
                         total_dia -= transacao["valor"]
             dados_valores.append(total_dia)
 
-        datas = pd.to_datetime(sorted(dados_datas))
+        datas = pd.to_datetime(dados_datas)
         valores = dados_valores
 
-        meses = cliente.get_meses()
+        meses = cliente.get_meses() #2026-02
         entradas = []
         saidas = []
         
@@ -127,7 +116,7 @@ class Relatorios:
             contas_saidas = 0
         
             for conta in contas:
-                contas_entradas += conta.transacoes.entradas(mes)
+                contas_entradas += conta.transacoes.entradas(mes) # mes = setembro
                 contas_saidas += conta.transacoes.saidas(mes)
 
             entradas.append(contas_entradas)
@@ -137,19 +126,13 @@ class Relatorios:
         saldo_atual = sum([conta.saldo for conta in cliente.get_contas()])
         saldo_inicial = saldo_atual - total_movimentado
 
-        print("DATAS:", datas)
-        print("VALORES:", valores)
-        print("SALDO INICIAL:", saldo_inicial)
-        print("SALDO ATUAL:", saldo_atual)
-        print("TOTAL MOVIMENTADO:", total_movimentado)
-
         df = pd.DataFrame({'Data': datas, 'Movimentação': valores}).sort_values('Data')
         df['Saldo Acumulado'] = df['Movimentação'].cumsum() + saldo_inicial #descobrir ne 
 
         fig = px.line(df, x='Data', y='Saldo Acumulado', markers=True,
                   title='Evolução do Saldo ao Longo do Tempo',
                   color_discrete_sequence=['purple'])
-
+        
         fig.update_layout(xaxis_title='Período', yaxis_title='Saldo (R$)')
         return fig.to_html(full_html=False, include_plotlyjs=False)
 

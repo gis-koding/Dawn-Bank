@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="{{ tema }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Dawn Bank{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+
+    <nav class="seletor-tema" aria-label="Tema de cores">
+        <span>Tema:</span>
+        {% for chave, nome in temas.items() %}
+            <a href="{{ url_for('mudar_tema', nome=chave) }}"
+               {% if chave == tema %}class="ativo" aria-current="true"{% endif %}>{{ nome }}</a>
+        {% endfor %}
+    </nav>
+
+    {% block conteudo %}{% endblock %}
+
+</body>
+</html>

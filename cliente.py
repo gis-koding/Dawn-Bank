@@ -50,7 +50,7 @@ class Cliente:
                 if mes not in meses:
                     meses.append(mes)
 
-        return sorted(meses) #ordem crescente
+        return meses #no need bro
 
     def to_dict(self):
         '''transforma o objeto em dicionário'''

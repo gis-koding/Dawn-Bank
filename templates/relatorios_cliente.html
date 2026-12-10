@@ -1,35 +1,41 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Investimentos - Dawn Bank</title>
+{% extends "base.html" %}
 
-    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+{% block head_extra %}
+    <script src="https://cdn.plot.ly/plotly-3.0.0.min.js"></script>
+{% endblock %}
 
-</head>
+{% block titulo %}Investimentos - Dawn Bank{% endblock %}
 
-<body>
+{% block conteudo %}
+<div class="container">
 
-    <h1>Área de Investimentos</h1>
+    <header class="cabecalho">
+        <h1>Área de Investimentos</h1>
+        <p>Olá, {{ cliente.nome }}!</p>
+    </header>
 
-    <h2>Olá, {{ cliente.nome }}!</h2>
-
-    <section>
-        <h3>Distribuição do Patrimônio</h3>
-        {{ distribuicao | safe }}
+    <section class="secao">
+        <h2>Distribuição do Patrimônio</h2>
+        <div class="grafico-card">
+            {{ distribuicao | safe }}
+        </div>
     </section>
 
-    <section>
-        <h3>Movimentação Mensal</h3>
-        {{ movimentacao | safe }}
+    <section class="secao">
+        <h2>Movimentação Mensal</h2>
+        <div class="grafico-card">
+            {{ movimentacao | safe }}
+        </div>
     </section>
 
-    <section>
-        <h3>Evolução do Saldo</h3>
-        {{ evolucao | safe }}
+    <section class="secao">
+        <h2>Evolução do Saldo</h2>
+        <div class="grafico-card">
+            {{ evolucao | safe }}
+        </div>
     </section>
 
-    <a href="{{ url_for('index') }}">Voltar ao início</a>
+    <a href="{{ url_for('index') }}" class="btn-voltar">Voltar ao início</a>
 
-</body>
-</html>
+</div>
+{% endblock %}

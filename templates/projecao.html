@@ -1,11 +1,9 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Projeção - Banco Dawn</title>
-</head>
-<body>
+{% block titulo %}Projeção - Dawn Bank{% endblock %}
+
+{% block conteudo %}
+<div class="container container-estreito">
 
     <h2>Projeção de Rendimento</h2>
 
@@ -31,7 +29,7 @@
         R$ {{ "%.2f"|format(saldo_projetado) }}
     </h3>
 
-    <a href="{{ url_for('index') }}">Voltar</a>
+    <a href="{{ url_for('index') }}" class="btn-voltar">Voltar</a>
 
-</body>
-</html>
+</div>
+{% endblock %}

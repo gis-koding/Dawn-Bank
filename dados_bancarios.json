@@ -150,7 +150,7 @@
           {
             "tipo": "ContaCorrente",
             "numero": "10085-5",
-            "saldo": 16234.78,
+            "saldo": 18234.78,
             "limiteChequeEspecial": 500.0,
             "tarifaMensal": 0.0,
             "chavesPix": [
@@ -175,6 +175,11 @@
               {
                 "tipo": "PIX_RECEBIDO",
                 "valor": 25.0,
+                "data": "2026-12-10"
+              },
+              {
+                "tipo": "PIX_RECEBIDO",
+                "valor": 2000.0,
                 "data": "2026-12-10"
               }
             ],
@@ -5482,9 +5487,25 @@
           {
             "tipo": "ContaPoupanca",
             "numero": "12929-0",
-            "saldo": 0.13,
+            "saldo": 135631.13,
             "taxaRendimento": 0.05,
-            "transacoes": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 150000.0,
+                "data": "2026-12-10"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 12369.0,
+                "data": "2026-12-10"
+              },
+              {
+                "tipo": "PIX_ENVIADO",
+                "valor": 2000.0,
+                "data": "2026-12-10"
+              }
+            ],
             "agencia": "0001"
           }
         ]
