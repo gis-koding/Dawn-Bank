@@ -5509,6 +5509,35 @@
             "agencia": "0001"
           }
         ]
+      },
+      {
+        "nome": "uefgiewrtewr",
+        "cpf": "1230569896333333",
+        "telefone": "7999999999999",
+        "email": "akemizinha1234@gmail.com",
+        "contas": [
+          {
+            "tipo": "ContaCorrente",
+            "numero": "12930-6",
+            "saldo": 242.13,
+            "limiteChequeEspecial": 200,
+            "tarifaMensal": 0.02,
+            "chavesPix": [],
+            "transacoes": [
+              {
+                "tipo": "DEPOSITO",
+                "valor": 255.0,
+                "data": "2026-12-14"
+              },
+              {
+                "tipo": "SAQUE",
+                "valor": 13.0,
+                "data": "2026-12-14"
+              }
+            ],
+            "agencia": "0001"
+          }
+        ]
       }
     ]
   },
